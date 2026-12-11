@@ -20,7 +20,7 @@
           clborder: '#1E2B26',
           clborder2: '#2A3B34',
           cltext: '#E8F5F0',
-          clmuted: '#7E9189',
+          clmuted: '#82958D',
           neon: '#00F5C8',
           neon2: '#00C9A7',
           gold: '#F5B82E',
@@ -67,31 +67,6 @@
   .grad-gold { background: linear-gradient(135deg, #F5B82E 0%, #D49B1A 100%); }
   .grad-btn { background: linear-gradient(135deg, #00F5C8 0%, #00C9A7 55%, #00A88A 100%); }
   .glow-neon { box-shadow: 0 0 0 1px rgba(0,245,200,0.35), 0 8px 24px -4px rgba(0,245,200,0.28); }
-  .shine { position: relative; overflow: hidden; }
-  .shine::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
-    transition: right 0.55s ease;
-    pointer-events: none;
-  }
-  .shine:active::before { right: 100%; }
-  @keyframes float3d {
-    0%, 100% { transform: translateY(0px) translateZ(8px); }
-    50% { transform: translateY(-5px) translateZ(14px); }
-  }
-  .float-3d { animation: float3d 3.8s ease-in-out infinite; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .fade-in { animation: fadeIn 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
-  .hide-scrollbar::-webkit-scrollbar { display: none; }
-  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .num-ltr {
     direction: ltr;
     unicode-bidi: isolate;
@@ -99,6 +74,13 @@
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
   }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeIn 0.28s ease forwards; }
 </style>
 </head>
 <body>
@@ -107,40 +89,67 @@
 <script>
 (function() {
   const e = React.createElement;
-  const { useState, useEffect, useRef, useMemo } = React;
+  const { useState, useEffect, useMemo } = React;
 
   const IMAGES = {
     floor: "https://i.ibb.co/W4V8wSnN/IMG-1697.jpg",
     trunk: "https://i.ibb.co/84TDdMVv/IMG-1698.jpg",
     full: "https://i.ibb.co/L7k26X8/IMG-1699.jpg",
-    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23101815'/%3E%3Ctext x='200' y='150' font-family='Cairo,sans-serif' font-weight='bold' font-size='22' fill='%2300F5C8' text-anchor='middle' dy='.3em'%3ECABIN LUX 7D%3C/text%3E%3C/svg%3E"
+    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23101815'/%3E%3Ctext x='300' y='200' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%2300F5C8' text-anchor='middle' dy='.3em'%3ECABIN LUX 7D%3C/text%3E%3C/svg%3E"
   };
 
+  const GALLERY_SLIDES = [
+    {
+      id: "full",
+      label: "الباك المتكامل",
+      tag: "أمامي + خلفي + صندوق",
+      price: 10800,
+      oldPrice: 11500,
+      img: IMAGES.full
+    },
+    {
+      id: "floor",
+      label: "طقم الأرضية",
+      tag: "أمامي + خلفي",
+      price: 7600,
+      oldPrice: 9900,
+      img: IMAGES.floor
+    },
+    {
+      id: "trunk",
+      label: "سجاد الصندوق",
+      tag: "حماية الصندوق",
+      price: 3900,
+      oldPrice: 4990,
+      img: IMAGES.trunk
+    }
+  ];
+
   const BRANDS = [
-    {name:"Citroën", ar:"ستروين", cat:"util", models:["Berlingo","C3 Nouvelle"]},
-    {name:"Chevrolet", ar:"شيفروليه", cat:"sedan", models:["Aveo"]},
-    {name:"Chery", ar:"شيري", cat:"suv", models:["Tiggo 2 Pro","Tiggo 4 Pro","Tiggo 7 Pro"]},
-    {name:"Audi", ar:"أودي", cat:"suv", models:["A3","A6","S3","Q3 2013-2018","Q3 Nouveau","Q5 2009-2018","Q5 2023+"]},
-    {name:"Geely", ar:"جيلي", cat:"suv", models:["Coolray","GX3 Pro"]},
-    {name:"GAC", ar:"جاك", cat:"suv", models:["GS3"]},
-    {name:"Fiat", ar:"فيات", cat:"util", models:["500","500X","Tipo","Doblo","Doblo Panorama","Ducato","Scudo"]},
-    {name:"Dacia", ar:"داسيا", cat:"suv", models:["Logan","Logan 2004-2012","Duster","Stepway"]},
-    {name:"Kaiyi", ar:"كايي", cat:"suv", models:["X3 Pro"]},
-    {name:"Jetta", ar:"جيتا", cat:"suv", models:["VS5"]},
-    {name:"Jetour", ar:"جيتور", cat:"suv", models:["X70 5 places","X70 7 places","X70 Plus 5 places","X70 Plus 7 places","T2"]},
-    {name:"Hyundai", ar:"هيونداي", cat:"suv", models:["i10","i20","Accent GLS (ancien)","Accent RB (nouveau)","Accent CRDI","Creta 2025","Tucson 2015-2020","Tucson 2021-2026","H100"]},
-    {name:"MG", ar:"إم جي", cat:"sedan", models:["MG5"]},
-    {name:"Mercedes-Benz", ar:"مرسيدس بنز", cat:"suv", models:["C220","GLE"]},
-    {name:"Livan", ar:"ليفان", cat:"suv", models:["X3 Pro"]},
-    {name:"Kia", ar:"كيا", cat:"suv", models:["Picanto","KX1","Seltos","Sportage"]},
-    {name:"Roewe", ar:"رويوي", cat:"sedan", models:["i5"]},
-    {name:"Renault", ar:"رينو", cat:"sedan", models:["Clio 4","Clio 5","Clio Campus","Symbol","Master"]},
-    {name:"Peugeot", ar:"بيجو", cat:"suv", models:["207","208 ancien","208 nouveau","308 ancien","308 GT (nouveau)","406","2008","3008","Partner B9","Partner TP","Rifter"]},
-    {name:"Opel", ar:"أوبل", cat:"suv", models:["Mokka"]},
-    {name:"Volkswagen", ar:"فولكس فاجن", cat:"suv", models:["Golf 4","Golf 6","Golf 7","Golf 8","Golf 8 GTD","Polo 2009-2017","Polo 2018-2025","Passat","T-Roc","T-Cross","Tacqua","Taigo","Taos","Tharu","Tiguan 2012-2016","Tiguan 2017-2024","Tiguan 2025-2026","Caddy"]},
-    {name:"Toyota", ar:"تويوتا", cat:"util", models:["Corolla","Hilux 2014","Hilux Revo"]},
-    {name:"Škoda", ar:"سكودا", cat:"suv", models:["Fabia","Octavia","Kamiq 2018-2025"]},
-    {name:"Seat", ar:"سيات", cat:"suv", models:["Ibiza nouveau","Leon","Ateca"]}
+    {name:"Citroën", ar:"ستروين", cat:"util", code:"CIT", models:["Berlingo","C3 Nouvelle"]},
+    {name:"Chevrolet", ar:"شيفروليه", cat:"sedan", code:"CHV", models:["Aveo"]},
+    {name:"Chery", ar:"شيري", cat:"suv", code:"CHR", models:["Tiggo 2 Pro","Tiggo 4 Pro","Tiggo 7 Pro"]},
+    {name:"Audi", ar:"أودي", cat:"suv", code:"AUD", models:["A3","A6","S3","Q3 2013-2018","Q3 Nouveau","Q5 2009-2018","Q5 2023+"]},
+    {name:"Hyundai", ar:"هيونداي", cat:"suv", code:"HYU", models:["i10","i20","Accent GLS (ancien)","Accent RB (nouveau)","Accent CRDI","Creta 2025","Tucson 2015-2020","Tucson 2021-2026","H100"]},
+    {name:"Geely", ar:"جيلي", cat:"suv", code:"GEE", models:["Coolray","GX3 Pro"]},
+    {name:"Fiat", ar:"فيات", cat:"util", code:"FIA", models:["500","500X","Tipo","Doblo","Doblo Panorama","Ducato","Scudo"]},
+    {name:"Dacia", ar:"داسيا", cat:"suv", code:"DAC", models:["Logan","Logan 2004-2012","Duster","Stepway"]},
+    {name:"Kia", ar:"كيا", cat:"suv", code:"KIA", models:["Picanto","KX1","Seltos","Sportage"]},
+    {name:"Kaiyi", ar:"كايي", cat:"suv", code:"KAI", models:["X3 Pro"]},
+    {name:"Jetta", ar:"جيتا", cat:"suv", code:"JET", models:["VS5"]},
+    {name:"Jetour", ar:"جيتور", cat:"suv", code:"JTR", models:["X70 5 places","X70 7 places","X70 Plus 5 places","X70 Plus 7 places","T2"]},
+    {name:"Opel", ar:"أوبل", cat:"suv", code:"OPE", models:["Mokka"]},
+    {name:"MG", ar:"إم جي", cat:"sedan", code:"MG", models:["MG5"]},
+    {name:"Mercedes-Benz", ar:"مرسيدس بنز", cat:"suv", code:"MB", models:["C220","GLE"]},
+    {name:"Livan", ar:"ليفان", cat:"suv", code:"LIV", models:["X3 Pro"]},
+    {name:"Seat", ar:"سيات", cat:"suv", code:"SEA", models:["Ibiza nouveau","Leon","Ateca"]},
+    {name:"Roewe", ar:"رويوي", cat:"sedan", code:"ROE", models:["i5"]},
+    {name:"Renault", ar:"رينو", cat:"sedan", code:"REN", models:["Clio 4","Clio 5","Clio Campus","Symbol","Master"]},
+    {name:"Peugeot", ar:"بيجو", cat:"suv", code:"PEU", models:["207","208 ancien","208 nouveau","308 ancien","308 GT (nouveau)","406","2008","3008","Partner B9","Partner TP","Rifter"]},
+    {name:"Volkswagen", ar:"فولكس فاجن", cat:"suv", code:"VW", models:["Golf 4","Golf 6","Golf 7","Golf 8","Golf 8 GTD","Polo 2009-2017","Polo 2018-2025","Passat","T-Roc","T-Cross","Tacqua","Taigo","Taos","Tharu","Tiguan 2012-2016","Tiguan 2017-2024","Tiguan 2025-2026","Caddy"]},
+    {name:"Toyota", ar:"تويوتا", cat:"util", code:"TOY", models:["Corolla","Hilux 2014","Hilux Revo"]},
+    {name:"Škoda", ar:"سكودا", cat:"suv", code:"SKO", models:["Fabia","Octavia","Kamiq 2018-2025"]},
+    {name:"GAC", ar:"جاك", cat:"suv", code:"GAC", models:["GS3"]}
   ];
 
   const WILAYAS = {
@@ -192,15 +201,15 @@
 
   const PACKAGES = [
     { id:"floor", title:"أمام + خلف", subtitle:"الطقم الكامل لداخل السيارة", price:7600, old:9900, badge:"الأكثر طلباً", badgeColor:"gold", img: IMAGES.floor },
-    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"وفر 700 د.ج", badgeColor:"neon", img: IMAGES.full },
-    { id:"trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"", badgeColor:"", img: IMAGES.trunk }
+    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"عرض متكامل", badgeColor:"neon", img: IMAGES.full },
+    { id: "trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"", badgeColor:"", img: IMAGES.trunk }
   ];
 
   const WHY_ITEMS = [
-    { title:"حماية كاملة لأرضية السيارة", desc:"تغطي الأرضية من الحافة للحافة حتى تحت الكراسي.", icon:"ShieldCheck" },
-    { title:"مقاوم للماء والسوائل", desc:"الماء والطين والقهوة يبقاو فوق الدواسات وما يوصلوش للموكيت.", icon:"Droplets" },
-    { title:"سطح مانع للانزلاق", desc:"ثابتة في بلاصتها وما تتزحلقش تحت رجليك وقت السياقة.", icon:"Footprints" },
-    { title:"مادة قوية ومتينة", desc:"جلد صناعي عالي الكثافة يتحمل الاستعمال اليومي لسنوات.", icon:"Award" }
+    { title:"حماية كاملة لأرضية السيارة", desc:"تغطي الأرضية من الحافة للحافة حتى تحت الكراسي." },
+    { title:"مقاوم للماء والسوائل", desc:"الماء والطين والقهوة يبقاو فوق الدواسات وما يوصلوش للموكيت." },
+    { title:"سطح مانع للانزلاق", desc:"ثابتة في بلاصتها وما تتزحلقش تحت رجليك وقت السياقة." },
+    { title:"مادة قوية ومتينة", desc:"جلد صناعي عالي الكثافة يتحمل الاستعمال اليومي لسنوات." }
   ];
 
   const LAYERS = [
@@ -215,7 +224,7 @@
 
   const FAQS = [
     { q:"شحال يدي التوصيل؟", a:"التوصيل يتم خلال 24 إلى 72 ساعة لمعظم الولايات، والدفع يكون عند الاستلام." },
-    { q:"كيفاش نخلص؟", a:"الدفع نقداً عند الاستلام (Cash on Delivery) بعد التأكد من الطلب مع فريق CABIN LUX." },
+    { q:"كيفاش نخلص؟", a:"الدفع نقداً عند الاستلام بعد التأكد من الطلب مع فريق CABIN LUX." },
     { q:"واش الدواسات تجي على مقاس سيارتي؟", a:"نعم، كل طقم مفصل حسب ماركة وموديل السيارة المختار بدقة عالية." },
     { q:"نقدر نبدل؟", a:"نعم، نوفر تبديل خلال 7 أيام في حال عدم ملاءمة المقاس أو وجود أي ملاحظة." },
     { q:"كيفاش ننظفها؟", a:"تنظيف سهل وسريع بقطعة قماش مبللة أو مسحة خفيفة بالماء والصابون وتبقى نظيفة." }
@@ -224,66 +233,39 @@
   const fmt = n => Number(n || 0).toLocaleString('en-US').replace(/,/g,' ');
   const priceTag = n => e('span', { className: 'num-ltr' }, `${fmt(n)} د.ج`);
 
-  const Icon = ({ name, className = "w-5 h-5", strokeWidth = 2 }) => {
-    const paths = {
-      MessageCircle: [e('path', { key: '1', d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" })],
-      Sparkles: [e('path', { key: '1', d: "m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" })],
-      Award: [e('circle', { key: '1', cx: "12", cy: "8", r: "7" }), e('polyline', { key: '2', points: "8.21 13.89 7 23 12 20 17 23 15.79 13.88" })],
-      ShieldCheck: [e('path', { key: '1', d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }), e('path', { key: '2', d: "m9 12 2 2 4-4" })],
-      Droplets: [e('path', { key: '1', d: "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" })],
-      Footprints: [e('path', { key: '1', d: "M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 11 3.8 11 8c0 1.25-.51 2.4-1.5 3.38" }), e('path', { key: '2', d: "M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 13 7.8 13 12c0 1.25.51 2.4 1.5 3.38" })],
-      Car: [e('path', { key: '1', d: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" }), e('circle', { key: '2', cx: "7", cy: "17", r: "2" }), e('circle', { key: '3', cx: "17", cy: "17", r: "2" })],
-      Search: [e('circle', { key: '1', cx: "11", cy: "11", r: "8" }), e('path', { key: '2', d: "m21 21-4.3-4.3" })],
-      Check: [e('polyline', { key: '1', points: "20 6 9 17 4 12" })],
-      Package: [e('path', { key: '1', d: "m7.5 4.27 9 5.15" }), e('path', { key: '2', d: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" }), e('path', { key: '3', d: "m3.3 7 8.7 5 8.7-5" }), e('path', { key: '4', d: "M12 22V12" })],
-      Home: [e('path', { key: '1', d: "m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }), e('polyline', { key: '2', points: "9 22 9 12 15 12 15 22" })],
-      Building2: [e('rect', { key: '1', width: "16", height: "20", x: "4", y: "2", rx: "2", ry: "2" }), e('path', { key: '2', d: "M9 22v-4h6v4" })],
-      Truck: [e('path', { key: '1', d: "M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11" }), e('path', { key: '2', d: "M14 9h4l4 4v4c0 .6-.4 1-1 1h-2" }), e('circle', { key: '3', cx: "7", cy: "18", r: "2" }), e('circle', { key: '4', cx: "17", cy: "18", r: "2" })],
-      RefreshCw: [e('path', { key: '1', d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" }), e('path', { key: '2', d: "M21 3v5h-5" }), e('path', { key: '3', d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" }), e('path', { key: '4', d: "M8 16H3v5" })],
-      ChevronDown: [e('path', { key: '1', d: "m6 9 6 6 6-6" })],
-      ChevronUp: [e('path', { key: '1', d: "m18 15-6-6-6 6" })],
-      CheckCircle2: [e('circle', { key: '1', cx: "12", cy: "12", r: "10" }), e('path', { key: '2', d: "m9 12 2 2 4-4" })]
-    };
-    return e('svg', {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: "24",
-      height: "24",
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      className
-    }, paths[name] || paths.Car);
-  };
+  function BrandBadge({ brand }) {
+    return e('div', {
+      className: 'w-11 h-11 rounded-xl bg-clcard border border-clborder2 flex flex-col items-center justify-center leading-none select-none'
+    },
+      e('span', { className: 'text-neon font-tajawal font-black text-xs tracking-wider num-ltr' }, brand.code),
+      e('span', { className: 'w-5 h-0.5 bg-gold/70 rounded-full mt-1' })
+    );
+  }
 
-  function TopBanner() {
-    const banners = [
+  function TopTicker() {
+    const msgs = [
       "تخفيضات أكثر من 20% • طابيات 7D أصلية",
       "التوصيل لـ 58 ولاية • الدفع عند الاستلام",
       "ضمان 24 شهر • تبديل خلال 7 أيام"
     ];
-    const [idx, setIdx] = useState(0);
+    const [i, setI] = useState(0);
     useEffect(() => {
-      const t = setInterval(() => setIdx(i => (i + 1) % banners.length), 3200);
+      const t = setInterval(() => setI(v => (v + 1) % msgs.length), 3200);
       return () => clearInterval(t);
     }, []);
-    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-bold text-neon' },
-      banners[idx]
-    );
+    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-bold text-neon' }, msgs[i]);
   }
 
   function Header({ onScrollOrder }) {
     return e('header', { className: 'sticky top-0 z-40 glass border-b border-clborder' },
-      e(TopBanner),
+      e(TopTicker),
       e('div', { className: 'max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2' },
         e('a', {
           href: 'https://wa.me/213000000000',
           target: '_blank',
           rel: 'noreferrer',
-          className: 'w-9 h-9 rounded-full bg-clcard2 border border-clborder flex items-center justify-center text-[#25D366]'
-        }, e(Icon, { name: 'MessageCircle', className: 'w-4 h-4' })),
+          className: 'w-9 h-9 rounded-full bg-clcard2 border border-clborder flex items-center justify-center text-[#25D366] font-black text-xs'
+        }, 'WA'),
         e('div', { className: 'flex items-center gap-2' },
           e('div', { className: 'w-9 h-9 rounded-xl grad-neon flex items-center justify-center font-black text-black text-sm shadow-md shadow-neon/25' }, 'CL'),
           e('div', { className: 'leading-tight text-center' },
@@ -303,67 +285,89 @@
   }
 
   function HeroSection({ onStart }) {
-    const slides = [
-      { title: "حماية مثالية لسيارتك", sub: "دواسات 7D مفصلة على مقاس سيارتك بالضبط لحماية كاملة لأرضية السيارة من الماء والطين والأوساخ.", badge: "ابتداءً من", price: 7600, img: IMAGES.full },
-      { title: "باك متكامل لحماية سيارتك", sub: "طقم أمامي + طقم خلفي + صندوق السيارة بجودة عالية وتفصيل دقيق.", badge: "السعر الآن", price: 10800, img: IMAGES.floor },
-      { title: "احمي صندوق سيارتك", sub: "حماية عملية وأنيقة للصندوق الخلفي ضد السوائل والأوساخ اليومية.", badge: "فقط بـ", price: 3900, img: IMAGES.trunk }
-    ];
-    const [activeSlide, setActiveSlide] = useState(0);
-    const current = slides[activeSlide];
+    const [slideIdx, setSlideIdx] = useState(0);
+    const total = GALLERY_SLIDES.length;
+    const current = GALLERY_SLIDES[slideIdx];
+
+    const prevSlide = () => setSlideIdx(i => (i - 1 + total) % total);
+    const nextSlide = () => setSlideIdx(i => (i + 1) % total);
 
     return e('section', { className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-3' },
-      e('div', { className: 'relative rounded-2xl overflow-hidden border border-clborder bg-clcard aspect-[16/10]' },
-        e('img', {
-          src: current.img,
-          alt: current.title,
-          className: 'w-full h-full object-cover opacity-85 transition-opacity duration-300',
-          onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
-        }),
-        e('div', { className: 'absolute inset-0 bg-gradient-to-t from-clbg via-clbg/55 to-transparent' }),
-        e('div', { className: 'absolute top-3 left-3 grad-gold text-black text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 float-3d' },
-          e(Icon, { name: 'Award', className: 'w-3 h-3' }), ' ', e('span', { className: 'num-ltr' }, '24 MOIS GARANTIE')
+      e('div', { className: 'bg-clcard border border-clborder rounded-2xl overflow-hidden' },
+        e('div', { className: 'relative bg-clbg2 aspect-[4/3] w-full overflow-hidden' },
+          e('img', {
+            src: current.img,
+            alt: current.label,
+            className: 'w-full h-full object-cover transition-all duration-300',
+            onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
+          }),
+          e('div', {
+            className: 'absolute top-3 left-3 bg-clcard/95 border border-clborder2 text-white text-[11px] font-black px-2.5 py-1 rounded-full num-ltr'
+          }, `${slideIdx + 1} / ${total}`),
+          e('div', {
+            className: 'absolute top-3 right-3 grad-gold text-black text-[10px] font-black px-3 py-1 rounded-full shadow'
+          }, 'ضمان 24 شهر'),
+          e('button', {
+            type: 'button',
+            onClick: prevSlide,
+            'aria-label': 'الصورة السابقة',
+            className: 'absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-clcard/90 border border-clborder2 text-white font-black text-base flex items-center justify-center'
+          }, '›'),
+          e('button', {
+            type: 'button',
+            onClick: nextSlide,
+            'aria-label': 'الصورة التالية',
+            className: 'absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-clcard/90 border border-clborder2 text-white font-black text-base flex items-center justify-center'
+          }, '‹')
         ),
-        e('div', { className: 'absolute top-3 right-3 bg-clcard/95 border border-neon/40 rounded-xl px-3 py-1.5 text-right' },
-          e('div', { className: 'text-[10px] text-clmuted font-bold' }, current.badge),
-          e('div', { className: 'text-neon font-black text-base leading-tight' }, priceTag(current.price))
-        ),
-        e('div', { className: 'absolute bottom-0 right-0 left-0 p-4 text-right' },
-          e('div', { className: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-gold text-[10px] font-bold mb-1.5' },
-            'تصميم أنيق • جودة عالية'
-          ),
-          e('h1', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl leading-snug mb-1' }, current.title),
-          e('p', { className: 'text-clmuted text-xs leading-relaxed mb-3 max-w-md' }, current.sub),
+
+        e('div', { className: 'p-4 space-y-3 text-right' },
           e('div', { className: 'flex items-center justify-between gap-2' },
-            e('button', {
-              type: 'button',
-              onClick: onStart,
-              className: 'shine grad-btn text-black font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl glow-neon inline-flex items-center gap-1.5'
-            }, e(Icon, { name: 'Package', className: 'w-4 h-4' }), ' اطلب الآن'),
             e('div', { className: 'flex items-center gap-1.5' },
-              slides.map((_, i) => e('button', {
-                key: i,
+              GALLERY_SLIDES.map((s, idx) => e('button', {
+                key: s.id,
                 type: 'button',
-                onClick: () => setActiveSlide(i),
-                className: `h-2 rounded-full transition-all ${activeSlide === i ? 'w-6 bg-neon' : 'w-2 bg-clborder2'}`
-              }))
+                onClick: () => setSlideIdx(idx),
+                className: `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  slideIdx === idx ? 'grad-neon text-black' : 'bg-clbg2 border border-clborder text-clmuted'
+                }`
+              }, s.label))
+            ),
+            e('div', { className: 'text-left' },
+              e('div', { className: 'text-gold font-black text-base leading-tight' }, priceTag(current.price)),
+              e('div', { className: 'text-clmuted text-[11px] line-through num-ltr' }, `${fmt(current.oldPrice)} د.ج`)
             )
-          )
+          ),
+
+          e('div', null,
+            e('h1', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl leading-snug' },
+              'حماية مثالية لسيارتك • ', e('span', { className: 'text-neon' }, current.label)
+            ),
+            e('p', { className: 'text-clmuted text-xs leading-relaxed mt-1' },
+              current.tag, ' — طابيات 7D مفصلة على مقاس سيارتك بالضبط ضد الماء والأوساخ.'
+            )
+          ),
+
+          e('button', {
+            type: 'button',
+            onClick: onStart,
+            className: 'w-full py-3 rounded-xl grad-btn text-black font-black text-sm glow-neon'
+          }, 'اطلب الآن')
         )
       ),
+
       e('div', { className: 'grid grid-cols-2 gap-2' },
         [
-          { title: "توصيل سريع", sub: e('span', null, e('span', { className: 'num-ltr' }, '24 - 72'), ' ساعة'), icon: "Truck", color: "text-neon" },
-          { title: "الدفع عند الاستلام", sub: "عاين قبل ما تخلص", icon: "ShieldCheck", color: "text-gold" },
-          { title: "ضمان 24 شهر", sub: "جودة مضمونة", icon: "Award", color: "text-neon" },
-          { title: "تبديل خلال 7 أيام", sub: "إذا ما عجبكش المقاس", icon: "RefreshCw", color: "text-gold" }
-        ].map((item, i) => e('div', { key: i, className: 'bg-clcard border border-clborder rounded-xl p-3 flex items-center gap-2.5' },
-          e('div', { className: `w-9 h-9 rounded-lg bg-clcard2 border border-clborder flex items-center justify-center flex-shrink-0 ${item.color}` },
-            e(Icon, { name: item.icon, className: 'w-4 h-4' })
-          ),
-          e('div', { className: 'min-w-0' },
-            e('div', { className: 'text-white font-bold text-xs truncate' }, item.title),
-            e('div', { className: 'text-clmuted text-[10px] truncate' }, item.sub)
-          )
+          { title: "توصيل سريع", sub: e('span', null, e('span', { className: 'num-ltr' }, '24 - 72'), ' ساعة') },
+          { title: "الدفع عند الاستلام", sub: "عاين قبل ما تخلص" },
+          { title: "ضمان 24 شهر", sub: "جودة مضمونة" },
+          { title: "تبديل خلال 7 أيام", sub: "إذا ما عجبكش المقاس" }
+        ].map((item, i) => e('div', {
+          key: i,
+          className: 'bg-clcard border border-clborder rounded-xl p-3'
+        },
+          e('div', { className: 'text-white font-bold text-xs' }, item.title),
+          e('div', { className: 'text-clmuted text-[10px] mt-0.5' }, item.sub)
         ))
       )
     );
@@ -441,8 +445,8 @@
 
     return e('section', { id: 'order-section', className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-4' },
       e('div', { className: 'text-center' },
-        e('div', { className: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-neon text-[11px] font-bold mb-1.5' },
-          e(Icon, { name: 'Sparkles', className: 'w-3 h-3' }), ' اطلب في أقل من دقيقة'
+        e('div', { className: 'inline-flex items-center px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-neon text-[11px] font-bold mb-1.5' },
+          'اطلب في أقل من دقيقة'
         ),
         e('h2', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl' }, 'اختر سيارتك')
       ),
@@ -456,21 +460,18 @@
           brand && e('button', {
             type: 'button',
             onClick: () => { setBrand(null); setModel(''); },
-            className: 'text-xs font-bold text-gold flex items-center gap-1'
-          }, e(Icon, { name: 'RefreshCw', className: 'w-3.5 h-3.5' }), ' تغيير الماركة')
+            className: 'text-xs font-bold text-gold'
+          }, 'تغيير الماركة')
         ),
 
         !brand ? e(React.Fragment, null,
-          e('div', { className: 'relative' },
-            e('div', { className: 'absolute right-3 top-1/2 -translate-y-1/2 text-clmuted' }, e(Icon, { name: 'Search', className: 'w-4 h-4' })),
-            e('input', {
-              type: 'text',
-              value: search,
-              onChange: ev => setSearch(ev.target.value),
-              placeholder: 'ابحث: Clio, Tiguan, Picanto...',
-              className: 'w-full pr-9 pl-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-xs sm:text-sm outline-none focus:border-neon'
-            })
-          ),
+          e('input', {
+            type: 'text',
+            value: search,
+            onChange: ev => setSearch(ev.target.value),
+            placeholder: 'ابحث: Clio, Tiguan, Picanto...',
+            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-xs sm:text-sm outline-none focus:border-neon'
+          }),
           e('div', { className: 'flex gap-1.5 overflow-x-auto hide-scrollbar pb-0.5' },
             [{ k: 'all', l: 'الكل' }, { k: 'sedan', l: 'سيدان' }, { k: 'suv', l: 'SUV' }, { k: 'util', l: 'نفعية' }].map(tab => e('button', {
               key: tab.k,
@@ -486,22 +487,20 @@
               key: b.name,
               type: 'button',
               onClick: () => { setBrand(b.name); setModel(''); },
-              className: 'bg-clbg2 border border-clborder hover:border-neon rounded-xl p-2.5 flex flex-col items-center justify-center gap-1 text-center transition'
+              className: 'bg-clbg2 border border-clborder hover:border-neon rounded-xl p-2.5 flex flex-col items-center justify-center gap-1.5 text-center transition'
             },
-              e('div', { className: 'w-8 h-8 rounded-lg bg-clcard border border-clborder2 flex items-center justify-center text-neon' },
-                e(Icon, { name: 'Car', className: 'w-4 h-4' })
-              ),
+              e(BrandBadge, { brand: b }),
               e('span', { className: 'text-white font-bold text-[11px] truncate w-full' }, b.name),
               e('span', { className: 'text-clmuted text-[9px] truncate w-full' }, b.ar)
             ))
           )
         ) : e('div', { className: 'bg-clbg2 border border-neon/40 rounded-xl p-3 flex items-center justify-between' },
-          e('div', { className: 'flex items-center gap-2' },
-            e('span', { className: 'w-5 h-5 rounded-full bg-neon text-black flex items-center justify-center' },
-              e(Icon, { name: 'Check', className: 'w-3.5 h-3.5', strokeWidth: 3 })
-            ),
-            e('span', { className: 'text-white font-black text-sm' }, brand),
-            e('span', { className: 'text-clmuted text-xs' }, `(${selectedBrandObj ? selectedBrandObj.ar : ''})`)
+          e('div', { className: 'flex items-center gap-2.5' },
+            selectedBrandObj && e(BrandBadge, { brand: selectedBrandObj }),
+            e('div', null,
+              e('div', { className: 'text-white font-black text-sm' }, brand),
+              e('div', { className: 'text-clmuted text-[11px]' }, selectedBrandObj ? selectedBrandObj.ar : '')
+            )
           ),
           e('span', { className: 'text-neon text-xs font-bold' }, 'تم الاختيار')
         )
@@ -566,9 +565,9 @@
               ),
               e('div', {
                 className: `w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  active ? 'bg-gold text-black' : 'border border-clborder2'
+                  active ? 'bg-gold text-black font-black text-xs' : 'border border-clborder2'
                 }`
-              }, active && e(Icon, { name: 'Check', className: 'w-3 h-3', strokeWidth: 3 }))
+              }, active ? '✓' : '')
             );
           })
         ),
@@ -644,7 +643,6 @@
               }`
             },
               e('div', { className: 'inline-block text-[9px] font-black bg-gold text-black px-2 py-0.5 rounded mb-1' }, 'الأكثر طلباً'),
-              e(Icon, { name: 'Home', className: 'w-4 h-4 mx-auto text-neon mb-0.5' }),
               e('div', { className: 'text-white text-xs font-bold' }, 'التوصيل للمنزل')
             ),
             e('button', {
@@ -655,7 +653,6 @@
               }`
             },
               e('div', { className: 'inline-block text-[9px] font-black bg-neon text-black px-2 py-0.5 rounded mb-1' }, 'أقل تكلفة'),
-              e(Icon, { name: 'Building2', className: 'w-4 h-4 mx-auto text-neon mb-0.5' }),
               e('div', { className: 'text-white text-xs font-bold' }, 'التوصيل للمكتب')
             )
           )
@@ -685,7 +682,7 @@
             className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder flex items-center justify-between text-xs font-bold text-white'
           },
             e('span', null, 'عندك كود تخفيض؟'),
-            e(Icon, { name: couponOpen ? 'ChevronUp' : 'ChevronDown', className: 'w-4 h-4 text-clmuted' })
+            e('span', { className: 'text-clmuted' }, couponOpen ? '−' : '+')
           ),
           couponOpen && e('div', { className: 'mt-2 flex gap-2' },
             e('input', {
@@ -727,8 +724,8 @@
         e('button', {
           type: 'button',
           onClick: handleConfirm,
-          className: 'w-full py-3.5 rounded-2xl grad-btn text-black font-black text-sm sm:text-base glow-neon shine flex items-center justify-center gap-2'
-        }, e(Icon, { name: 'CheckCircle2', className: 'w-5 h-5' }), ' أكد الطلب الآن'),
+          className: 'w-full py-3.5 rounded-2xl grad-btn text-black font-black text-sm sm:text-base glow-neon'
+        }, 'أكد الطلب الآن'),
 
         e('p', { className: 'text-center text-[10px] text-clmuted' },
           'سيتم الاتصال بك لتأكيد الطلب في أقل من ', e('span', { className: 'num-ltr' }, '24'), ' ساعة'
@@ -748,9 +745,6 @@
         ),
         e('div', { className: 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' },
           WHY_ITEMS.map((item, i) => e('div', { key: i, className: 'bg-clcard border border-clborder rounded-2xl p-3.5 space-y-1.5' },
-            e('div', { className: 'w-9 h-9 rounded-xl bg-neon/10 text-neon flex items-center justify-center' },
-              e(Icon, { name: item.icon, className: 'w-4 h-4' })
-            ),
             e('div', { className: 'text-white font-black text-sm' }, item.title),
             e('div', { className: 'text-clmuted text-xs leading-relaxed' }, item.desc)
           ))
@@ -824,9 +818,7 @@
 
     return e('div', { className: 'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-in' },
       e('div', { className: 'bg-clcard border border-clborder rounded-3xl p-5 max-w-sm w-full text-center space-y-3' },
-        e('div', { className: 'w-16 h-16 rounded-full grad-neon mx-auto flex items-center justify-center text-black glow-neon' },
-          e(Icon, { name: 'Check', className: 'w-8 h-8', strokeWidth: 3 })
-        ),
+        e('div', { className: 'w-16 h-16 rounded-full grad-neon mx-auto flex items-center justify-center text-black font-black text-2xl glow-neon' }, '✓'),
         e('h3', { className: 'font-tajawal font-black text-white text-xl' }, 'تم تسجيل طلبك بنجاح!'),
         e('p', { className: 'text-clmuted text-xs leading-relaxed' }, 'سيتصل بك فريق CABIN LUX قريباً لتأكيد الطلب والتوصيل.'),
         e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-3 space-y-1 text-xs' },
@@ -866,8 +858,8 @@
         href: 'https://wa.me/213000000000',
         target: '_blank',
         rel: 'noreferrer',
-        className: 'fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg'
-      }, e(Icon, { name: 'MessageCircle', className: 'w-6 h-6' })),
+        className: 'fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-[#25D366] text-black font-black text-xs flex items-center justify-center shadow-lg'
+      }, 'WA'),
       e(SuccessModal, { order: submittedOrder, onClose: () => setSubmittedOrder(null) })
     );
   }
