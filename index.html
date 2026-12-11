@@ -92,7 +92,13 @@
   .fade-in { animation: fadeIn 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .tabular {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
   .scene-3d { perspective: 900px; }
   .tilt-card {
     transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.2s ease;
@@ -197,6 +203,7 @@
   ];
 
   const fmt = n => Number(n || 0).toLocaleString('en-US').replace(/,/g,' ');
+  const priceText = n => e('span', { className: 'tabular' }, `${fmt(n)} DA`);
 
   const Icon = ({ name, className = "w-5 h-5", strokeWidth = 2 }) => {
     const paths = {
@@ -321,7 +328,7 @@
         }),
         e('div', { className: 'absolute inset-0 bg-gradient-to-t from-clbg via-clbg/45 to-transparent' }),
         e('div', { className: 'absolute top-3 left-3 grad-gold text-black text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 float-3d' },
-          e(Icon, { name: 'Award', className: 'w-3 h-3' }), ' 24 MOIS GARANTIE'
+          e(Icon, { name: 'Award', className: 'w-3 h-3' }), ' ', e('span', { className: 'tabular' }, '24 MOIS GARANTIE')
         ),
         e('div', { className: 'absolute bottom-0 right-0 left-0 p-5 text-right' },
           e('div', { className: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-[10px] font-bold mb-2' }, 'تصميم أنيق • جودة فاخرة'),
@@ -329,7 +336,7 @@
             'حماية ', e('span', { className: 'text-neon' }, 'استثنائية'), ' لسيارتك'
           ),
           e('p', { className: 'text-clmuted text-xs sm:text-sm leading-relaxed mb-4 max-w-xs' },
-            'طابيات 7D مفصلة على مقاس سيارتك بالضبط، مصنوعة من أجود المواد لمظهر راقي وحماية دائمة.'
+            'طابيات ', e('span', { className: 'tabular' }, '7D'), ' مفصلة على مقاس سيارتك بالضبط، مصنوعة من أجود المواد لمظهر راقي وحماية دائمة.'
           ),
           e('button', {
             type: 'button',
@@ -340,7 +347,7 @@
       ),
       e('div', { className: 'grid grid-cols-4 gap-2 mt-4' },
         [
-          {icon:"ShieldCheck", label:"ضمان 24 شهر"},
+          {icon:"ShieldCheck", label: e('span', null, 'ضمان ', e('span', { className: 'tabular' }, '24'), ' شهر')},
           {icon:"Droplets", label:"مقاوم للماء"},
           {icon:"Footprints", label:"مانع للانزلاق"},
           {icon:"Car", label:"كل الموديلات"}
@@ -500,7 +507,7 @@
                   ),
                   e('div', { className: 'text-clmuted text-[11px] mb-1.5' }, p.subtitle),
                   e('div', { className: 'flex items-center gap-2 flex-wrap' },
-                    e('span', { className: 'text-gold font-black text-lg tabular' }, `${fmt(p.price)} DA`),
+                    e('span', { className: 'text-gold font-black text-lg' }, priceText(p.price)),
                     e('span', { className: 'text-clmuted text-xs line-through tabular' }, fmt(p.old))
                   )
                 )
@@ -590,10 +597,10 @@
           e(Icon, { name: 'Phone', className: 'w-3.5 h-3.5 text-neon' }), ' رقم الهاتف ', e('span', { className: 'text-gold' }, '*')
         ),
         e('div', { className: 'flex gap-2' },
-          e('div', { className: 'px-3 py-3 bg-clcard border border-clborder rounded-xl text-clmuted font-bold text-sm flex items-center' }, '+213'),
+          e('div', { className: 'px-3 py-3 bg-clcard border border-clborder rounded-xl text-clmuted font-bold text-sm flex items-center tabular' }, '+213'),
           e('input', {
             type: 'tel', value: phone, onChange: ev => setPhone(ev.target.value.replace(/\D/g, '').slice(0, 10)), placeholder: '550000000',
-            className: 'flex-1 px-4 py-3 bg-clcard border border-clborder rounded-xl text-white text-sm outline-none focus:border-neon/50 transition'
+            className: 'flex-1 px-4 py-3 bg-clcard border border-clborder rounded-xl text-white text-sm outline-none focus:border-neon/50 transition tabular'
           })
         ),
         e('p', { className: 'text-[10px] text-clmuted mt-1 flex items-center gap-1' },
@@ -624,7 +631,7 @@
                     className: 'w-full px-4 py-2.5 flex items-center justify-between hover:bg-clcard2 border-b border-clborder last:border-0 text-right'
                   },
                     e('span', { className: 'text-white text-sm font-semibold' }, w),
-                    e('span', { className: `text-xs font-bold ${p === null ? 'text-gold' : 'text-neon'}` }, p === null ? 'غير متوفر' : `${fmt(p)} DA`)
+                    e('span', { className: `text-xs font-bold ${p === null ? 'text-gold' : 'text-neon'}` }, p === null ? 'غير متوفر' : priceText(p))
                   );
                 })
           )
@@ -684,21 +691,21 @@
       formMsg && e('div', { className: 'bg-clcard2 border border-gold/40 text-gold text-xs font-bold rounded-xl px-4 py-2.5 text-center fade-in' }, formMsg),
       e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-2' },
         e('div', { className: 'flex justify-between text-sm text-clmuted' },
-          e('span', null, `المنتج (${qty}×)`),
-          e('span', { className: 'text-white font-bold tabular' }, `${fmt(prodTotal)} DA`)
+          e('span', null, 'المنتج (', e('span', { className: 'tabular' }, `${qty}×`), ')'),
+          e('span', { className: 'text-white font-bold' }, priceText(prodTotal))
         ),
         e('div', { className: 'flex justify-between text-sm text-clmuted' },
           e('span', null, 'التوصيل'),
-          e('span', { className: 'text-white font-bold tabular' }, `${fmt(delTotal)} DA`)
+          e('span', { className: 'text-white font-bold' }, priceText(delTotal))
         ),
         discount > 0 && e('div', { className: 'flex justify-between text-sm text-neon' },
-          e('span', null, `التخفيض (${discount}%)`),
+          e('span', null, 'التخفيض (', e('span', { className: 'tabular' }, `${discount}%`), ')'),
           e('span', { className: 'font-bold tabular' }, `-${fmt(disc)} DA`)
         ),
         e('div', { className: 'border-t border-dashed border-clborder pt-3 flex items-end justify-between' },
           e('span', { className: 'text-white font-bold text-sm' }, 'المجموع الكلي'),
           e('div', { className: 'text-left' },
-            e('div', { className: 'text-gold font-black text-2xl tabular leading-none' }, fmt(total), ' ', e('span', { className: 'text-sm' }, 'DA')),
+            e('div', { className: 'text-gold font-black text-2xl leading-none' }, priceText(total)),
             e('div', { className: 'text-[10px] text-clmuted font-semibold mt-1' }, '💵 الدفع عند الاستلام')
           )
         )
@@ -709,7 +716,7 @@
       }, e(Icon, { name: 'CheckCircle2', className: 'w-5 h-5' }), ' تأكيد الطلب'),
       e('p', { className: 'text-center text-[10px] text-clmuted leading-relaxed' },
         'بالضغط على "تأكيد الطلب" فأنت توافق على شروط الخدمة', e('br'),
-        'سيتم التواصل معك خلال 24 ساعة لتأكيد الطلب'
+        'سيتم التواصل معك خلال ', e('span', { className: 'tabular' }, '24'), ' ساعة لتأكيد الطلب'
       )
     );
   }
@@ -730,7 +737,7 @@
           e('div', { className: 'text-[10px] text-clmuted font-bold' }, 'رقم الطلب'),
           e('div', { className: 'text-neon font-black text-lg tabular' }, orderNum),
           e('div', { className: 'text-[10px] text-clmuted font-bold mt-2' }, 'المجموع'),
-          e('div', { className: 'text-gold font-black text-lg tabular' }, `${fmt(total)} DA`)
+          e('div', { className: 'text-gold font-black text-lg' }, priceText(total))
         ),
         e('div', { className: 'space-y-2' },
           e('a', {
@@ -813,9 +820,9 @@
             e('div', { className: 'w-8 h-8 rounded-lg grad-neon flex items-center justify-center font-black text-black text-sm' }, 'CL'),
             e('span', { className: 'font-tajawal font-black text-white' }, 'CABIN ', e('span', { className: 'text-neon' }, 'LUX'))
           ),
-          e('p', { className: 'text-clmuted text-xs leading-relaxed max-w-sm mx-auto' }, 'طابيات 7D فاخرة • ضمان 24 شهر • توصيل لكل الولايات'),
+          e('p', { className: 'text-clmuted text-xs leading-relaxed max-w-sm mx-auto' }, 'طابيات ', e('span', { className: 'tabular' }, '7D'), ' فاخرة • ضمان ', e('span', { className: 'tabular' }, '24'), ' شهر • توصيل لكل الولايات'),
           e('div', { className: 'flex items-center justify-center gap-3 mt-4 text-clmuted text-xs' },
-            e('span', { className: 'flex items-center gap-1' }, e(Icon, { name: 'ShieldCheck', className: 'w-3.5 h-3.5 text-neon' }), ' آمن 100%'),
+            e('span', { className: 'flex items-center gap-1' }, e(Icon, { name: 'ShieldCheck', className: 'w-3.5 h-3.5 text-neon' }), ' آمن ', e('span', { className: 'tabular' }, '100%')),
             e('span', null, '•'),
             e('span', { className: 'flex items-center gap-1' }, e(Icon, { name: 'Truck', className: 'w-3.5 h-3.5 text-gold' }), ' توصيل سريع')
           )
