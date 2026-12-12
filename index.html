@@ -286,9 +286,9 @@
       );
     }
     if (name === "Fiat") {
-      return e('svg', { viewBox: "0 0 60 28", className: "w-12 h-7" },
-        e('rect', { x: "3", y: "4", width: "54", height: "20", rx: "4", stroke, strokeWidth: "2.2", fill: "none" }),
-        e('text', { x: "30", y: "18.5", textAnchor: "middle", fill, fontSize: "12", fontWeight: "900", fontFamily: "sans-serif", letterSpacing: "1.5" }, "FIAT")
+      return e('svg', { viewBox: "0 0 46 46", className: "w-10 h-10" },
+        e('circle', { cx: "23", cy: "23", r: "19", stroke, strokeWidth: "2.4", fill: "none" }),
+        e('text', { x: "23", y: "27.5", textAnchor: "middle", fill, fontSize: "12", fontWeight: "900", fontFamily: "sans-serif", letterSpacing: "1" }, "FIAT")
       );
     }
     if (name === "Dacia") {
@@ -357,11 +357,9 @@
       );
     }
 
-    return e('div', {
-      className: 'h-8 px-2 rounded-lg carbon-card border border-clborder2 flex items-center justify-center'
-    },
-      e('span', { className: 'text-white font-tajawal font-black text-xs tracking-wide num-ltr' }, name)
-    );
+    return e('span', {
+      className: 'text-white font-tajawal font-black text-lg tracking-wide num-ltr italic'
+    }, name);
   }
 
   function TopTicker() {
@@ -550,10 +548,6 @@
         ),
 
         e('div', {
-          className: 'absolute top-2.5 left-2.5 carbon-card border border-clborder2 text-gold text-[11px] font-black px-2.5 py-1 rounded-full num-ltr pointer-events-none'
-        }, `${realIdx + 1} / ${total}`),
-
-        e('div', {
           className: 'mt-2.5 flex items-center justify-center gap-2 pointer-events-none'
         },
           GALLERY_SLIDES.map((s, i) => e('span', {
@@ -730,17 +724,16 @@
               key: b.name,
               type: 'button',
               onClick: () => { setBrand(b.name); setModel(''); },
-              className: 'bg-clbg2 border border-clborder hover:border-crimson rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 text-center transition'
+              className: 'bg-clbg2 border border-clborder hover:border-crimson rounded-2xl py-4 px-2 flex flex-col items-center justify-center gap-2 text-center transition'
             },
               e('div', { className: 'h-9 flex items-center justify-center' },
                 e(BrandEmblem, { name: b.name })
               ),
-              e('span', { className: 'text-white font-bold text-[11px] truncate w-full' }, b.name),
-              e('span', { className: 'text-clmuted text-[9px] truncate w-full' }, b.ar)
+              e('span', { className: 'text-clmuted font-semibold text-xs truncate w-full' }, b.name)
             ))
           )
-        ) : e('div', { className: 'bg-clbg2 border border-crimson/60 rounded-xl p-3 flex items-center justify-between glow-crimson' },
-          e('div', { className: 'flex items-center gap-2.5' },
+        ) : e('div', { className: 'bg-clbg2 border border-crimson/60 rounded-2xl p-3.5 flex items-center justify-between glow-crimson' },
+          e('div', { className: 'flex items-center gap-3' },
             e(BrandEmblem, { name: brand }),
             e('div', null,
               e('div', { className: 'text-white font-black text-sm' }, brand),
@@ -761,12 +754,12 @@
             key: m,
             type: 'button',
             onClick: () => setModel(m),
-            className: `p-3 rounded-xl border text-right transition ${
-              model === m ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2 hover:border-clborder2'
+            className: `px-3.5 py-3 rounded-xl border text-right transition flex items-center justify-between ${
+              model === m ? 'border-crimson bg-crimson/15 glow-crimson text-white' : 'border-clborder bg-clbg2 hover:border-clborder2 text-clmuted hover:text-white'
             }`
           },
-            e('div', { className: 'text-white font-bold text-xs sm:text-sm truncate' }, m),
-            e('div', { className: 'text-gold text-[10px] font-semibold mt-0.5' }, 'ابتداءً من ', priceTag(3900))
+            e('span', { className: 'font-bold text-xs sm:text-sm truncate' }, m),
+            model === m && e('span', { className: 'text-gold font-black text-xs' }, '✓')
           ))
         )
       ),
