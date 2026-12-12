@@ -13,17 +13,17 @@
     theme: {
       extend: {
         colors: {
-          clbg: '#08090A',
-          clbg2: '#0E1013',
-          clcard: '#13161A',
-          clcard2: '#1A1E24',
-          clborder: '#242932',
-          clborder2: '#323946',
-          cltext: '#F5F6F8',
-          clmuted: '#9CA3AF',
-          blaze: '#F97316',
-          blaze2: '#EA580C',
-          ember: '#FB923C',
+          clbg: '#040506',
+          clbg2: '#080A0D',
+          clcard: '#0B0D10',
+          clcard2: '#111419',
+          clborder: '#1B2028',
+          clborder2: '#272E39',
+          cltext: '#F8FAFC',
+          clmuted: '#94A3B8',
+          blaze: '#FF5500',
+          blaze2: '#E04600',
+          ember: '#FF7A1A',
         },
         fontFamily: {
           cairo: ['Cairo', 'sans-serif'],
@@ -41,8 +41,8 @@
   html, body {
     margin: 0;
     padding: 0;
-    background-color: #08090A;
-    color: #F5F6F8;
+    background-color: #040506;
+    color: #F8FAFC;
     font-family: 'Cairo', sans-serif;
     overflow-x: hidden;
     min-height: 100vh;
@@ -54,17 +54,25 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at top, rgba(249,115,22,0.10) 0%, transparent 55%),
-      radial-gradient(ellipse at bottom, rgba(234,88,12,0.06) 0%, transparent 55%);
+      radial-gradient(ellipse at top, rgba(255,85,0,0.14) 0%, transparent 58%),
+      radial-gradient(ellipse at bottom, rgba(224,70,0,0.08) 0%, transparent 58%);
   }
   .glass {
-    background: rgba(19, 22, 26, 0.92);
+    background: rgba(11, 13, 16, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
-  .grad-blaze { background: linear-gradient(135deg, #FB923C 0%, #F97316 55%, #EA580C 100%); }
-  .grad-ember { background: linear-gradient(135deg, #FDBA74 0%, #EA580C 100%); }
-  .glow-blaze { box-shadow: 0 0 0 1px rgba(249,115,22,0.38), 0 8px 24px -4px rgba(249,115,22,0.28); }
+  .grad-blaze { background: linear-gradient(135deg, #FF7A1A 0%, #FF5500 55%, #CC3F00 100%); }
+  .grad-ember { background: linear-gradient(135deg, #FF9447 0%, #EA580C 100%); }
+  .glow-blaze { box-shadow: 0 0 0 1px rgba(255,85,0,0.48), 0 10px 28px -5px rgba(255,85,0,0.42); }
+  .slider-track {
+    display: flex;
+    width: 100%;
+    will-change: transform;
+  }
+  .slider-smooth {
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .num-ltr {
     direction: ltr;
     unicode-bidi: isolate;
@@ -96,7 +104,7 @@
     floor: "https://i.ibb.co/W4V8wSnN/IMG-1697.jpg",
     trunk: "https://i.ibb.co/84TDdMVv/IMG-1698.jpg",
     full: "https://i.ibb.co/L7k26X8/IMG-1699.jpg",
-    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%2313161A'/%3E%3Ctext x='300' y='200' font-family='Cairo,sans-serif' font-weight='bold' font-size='26' fill='%23F97316' text-anchor='middle' dy='.3em'%3EPRIME CABIN DZ 7D%3C/text%3E%3C/svg%3E"
+    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%230B0D10'/%3E%3Ctext x='300' y='300' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%23FF5500' text-anchor='middle' dy='.3em'%3EPRIME CABIN DZ 7D%3C/text%3E%3C/svg%3E"
   };
 
   const GALLERY_SLIDES = [
@@ -235,8 +243,8 @@
   const priceTag = n => e('span', { className: 'num-ltr' }, `${fmt(n)} د.ج`);
 
   function BrandEmblem({ name }) {
-    const stroke = "#F5F6F8";
-    const fill = "#F5F6F8";
+    const stroke = "#F8FAFC";
+    const fill = "#F8FAFC";
 
     if (name === "Citroën") {
       return e('svg', { viewBox: "0 0 48 36", className: "w-11 h-8", fill: "none" },
@@ -347,7 +355,7 @@
       const t = setInterval(() => setI(v => (v + 1) % msgs.length), 3200);
       return () => clearInterval(t);
     }, []);
-    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-bold text-ember' }, msgs[i]);
+    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-extrabold text-ember' }, msgs[i]);
   }
 
   function Header({ onScrollOrder }) {
@@ -358,10 +366,10 @@
           href: 'https://wa.me/213000000000',
           target: '_blank',
           rel: 'noreferrer',
-          className: 'w-9 h-9 rounded-full bg-clcard2 border border-clborder flex items-center justify-center text-[#25D366] font-black text-xs'
+          className: 'w-9 h-9 rounded-full bg-clcard2 border border-clborder2 flex items-center justify-center text-[#25D366] font-black text-xs'
         }, 'WA'),
         e('div', { className: 'flex items-center gap-2' },
-          e('div', { className: 'w-9 h-9 rounded-xl grad-blaze flex items-center justify-center font-black text-black text-xs shadow-md shadow-blaze/25 num-ltr' }, 'PC'),
+          e('div', { className: 'w-9 h-9 rounded-xl grad-blaze flex items-center justify-center font-black text-black text-xs glow-blaze num-ltr' }, 'PC'),
           e('div', { className: 'leading-tight text-center' },
             e('div', { className: 'font-tajawal font-black text-white text-sm sm:text-base tracking-wide num-ltr' },
               'PRIME ', e('span', { className: 'text-blaze' }, 'CABIN DZ')
@@ -372,7 +380,7 @@
         e('button', {
           type: 'button',
           onClick: onScrollOrder,
-          className: 'px-3 py-1.5 rounded-xl grad-blaze text-black font-black text-xs'
+          className: 'px-3.5 py-1.5 rounded-xl grad-blaze text-black font-black text-xs glow-blaze'
         }, 'اطلب')
       )
     );
@@ -381,56 +389,61 @@
   function HeroSection({ onStart }) {
     const [slideIdx, setSlideIdx] = useState(0);
     const [paused, setPaused] = useState(false);
-    const [dragOffset, setDragOffset] = useState(0);
+    const [dragPct, setDragPct] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
     const startXRef = useRef(null);
-    const isDraggingRef = useRef(false);
+    const widthRef = useRef(1);
     const total = GALLERY_SLIDES.length;
     const current = GALLERY_SLIDES[slideIdx];
 
     useEffect(() => {
-      if (paused) return;
+      if (paused || isDragging) return;
       const timer = setInterval(() => {
         setSlideIdx(prev => (prev + 1) % total);
       }, 3600);
       return () => clearInterval(timer);
-    }, [paused, total]);
+    }, [paused, isDragging, total]);
 
     const goNext = () => setSlideIdx(i => (i + 1) % total);
     const goPrev = () => setSlideIdx(i => (i - 1 + total) % total);
 
-    const handleGestureStart = (clientX) => {
+    const handleGestureStart = (clientX, boxEl) => {
       startXRef.current = clientX;
-      isDraggingRef.current = true;
+      widthRef.current = (boxEl && boxEl.clientWidth) ? boxEl.clientWidth : 360;
+      setIsDragging(true);
       setPaused(true);
     };
 
     const handleGestureMove = (clientX) => {
-      if (!isDraggingRef.current || startXRef.current === null) return;
-      const delta = clientX - startXRef.current;
-      const clamped = Math.max(-90, Math.min(90, delta));
-      setDragOffset(clamped);
+      if (!isDragging || startXRef.current === null) return;
+      const deltaX = clientX - startXRef.current;
+      const pct = (deltaX / widthRef.current) * 100;
+      setDragPct(Math.max(-35, Math.min(35, pct)));
     };
 
     const handleGestureEnd = (clientX) => {
-      if (!isDraggingRef.current || startXRef.current === null) return;
-      const endX = typeof clientX === 'number' ? clientX : startXRef.current + dragOffset;
-      const diff = endX - startXRef.current;
-      if (Math.abs(diff) > 40) {
-        if (diff < 0) goNext();
+      if (!isDragging || startXRef.current === null) return;
+      const endX = typeof clientX === 'number' ? clientX : startXRef.current;
+      const deltaX = endX - startXRef.current;
+      if (Math.abs(deltaX) > 36) {
+        if (deltaX < 0) goNext();
         else goPrev();
       }
       startXRef.current = null;
-      isDraggingRef.current = false;
-      setDragOffset(0);
+      setIsDragging(false);
+      setDragPct(0);
       setPaused(false);
     };
 
-    return e('section', { className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-3' },
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl overflow-hidden' },
+    const trackTranslatePct = (slideIdx * 100) - dragPct;
+
+    return e('section', { className: 'px-4 pt-3 pb-2 max-w-2xl mx-auto space-y-3' },
+      e('div', { className: 'bg-clcard border border-clborder2 rounded-2xl overflow-hidden' },
         e('div', {
-          className: 'relative bg-clbg2 aspect-[4/3] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing',
+          dir: 'ltr',
+          className: 'relative bg-clbg2 w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing',
           onTouchStart: ev => {
-            if (ev.touches && ev.touches[0]) handleGestureStart(ev.touches[0].clientX);
+            if (ev.touches && ev.touches[0]) handleGestureStart(ev.touches[0].clientX, ev.currentTarget);
           },
           onTouchMove: ev => {
             if (ev.touches && ev.touches[0]) handleGestureMove(ev.touches[0].clientX);
@@ -441,34 +454,41 @@
           },
           onPointerDown: ev => {
             if (ev.pointerType === 'mouse' && ev.button === 0) {
-              handleGestureStart(ev.clientX);
+              handleGestureStart(ev.clientX, ev.currentTarget);
             }
           },
           onPointerMove: ev => {
-            if (ev.pointerType === 'mouse' && isDraggingRef.current) {
+            if (ev.pointerType === 'mouse' && isDragging) {
               handleGestureMove(ev.clientX);
             }
           },
           onPointerUp: ev => {
-            if (ev.pointerType === 'mouse' && isDraggingRef.current) {
+            if (ev.pointerType === 'mouse' && isDragging) {
               handleGestureEnd(ev.clientX);
             }
           },
           onPointerCancel: () => {
-            if (isDraggingRef.current) handleGestureEnd(undefined);
+            if (isDragging) handleGestureEnd(undefined);
           }
         },
-          e('img', {
-            src: current.img,
-            alt: current.label,
-            draggable: false,
-            style: {
-              transform: `translateX(${dragOffset}px)`,
-              transition: isDraggingRef.current ? 'none' : 'transform 0.25s ease'
+          e('div', {
+            className: `slider-track items-center ${isDragging ? '' : 'slider-smooth'}`,
+            style: { transform: `translate3d(-${trackTranslatePct}%, 0, 0)` }
+          },
+            GALLERY_SLIDES.map(slide => e('div', {
+              key: slide.id,
+              className: 'w-full flex-shrink-0 flex items-center justify-center bg-clbg2'
             },
-            className: 'w-full h-full object-cover pointer-events-none',
-            onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
-          }),
+              e('img', {
+                src: slide.img,
+                alt: slide.label,
+                draggable: false,
+                className: 'w-full max-h-[430px] object-contain pointer-events-none',
+                onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
+              })
+            ))
+          ),
+
           e('div', {
             className: 'absolute top-3 left-3 bg-clcard/95 border border-clborder2 text-white text-[11px] font-black px-2.5 py-1 rounded-full num-ltr pointer-events-none'
           }, `${slideIdx + 1} / ${total}`),
@@ -476,16 +496,16 @@
             className: 'absolute top-3 right-3 grad-blaze text-black text-[10px] font-black px-3 py-1 rounded-full shadow pointer-events-none'
           }, 'ضمان 24 شهر'),
           e('div', {
-            className: 'absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-clbg/80 border border-clborder px-3 py-1.5 rounded-full pointer-events-none'
+            className: 'absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-clbg/90 border border-clborder2 px-3 py-1.5 rounded-full pointer-events-none'
           },
             GALLERY_SLIDES.map((s, i) => e('span', {
               key: s.id,
-              className: `h-1.5 rounded-full transition-all ${slideIdx === i ? 'w-6 bg-blaze' : 'w-2 bg-clmuted/60'}`
+              className: `h-1.5 rounded-full transition-all duration-300 ${slideIdx === i ? 'w-6 bg-blaze' : 'w-2 bg-clmuted/50'}`
             }))
           )
         ),
 
-        e('div', { className: 'p-4 space-y-3 text-right' },
+        e('div', { className: 'p-4 space-y-3 text-right border-t border-clborder' },
           e('div', { className: 'flex items-center justify-between gap-2' },
             e('div', { className: 'flex items-center gap-1.5 flex-wrap' },
               GALLERY_SLIDES.map((s, idx) => e('button', {
@@ -493,7 +513,7 @@
                 type: 'button',
                 onClick: () => setSlideIdx(idx),
                 className: `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                  slideIdx === idx ? 'grad-blaze text-black' : 'bg-clbg2 border border-clborder text-clmuted'
+                  slideIdx === idx ? 'grad-blaze text-black' : 'bg-clbg2 border border-clborder text-clmuted hover:text-white'
                 }`
               }, s.label))
             ),
@@ -505,17 +525,17 @@
 
           e('div', null,
             e('h1', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl leading-snug' },
-              'حماية مثالية لسيارتك • ', e('span', { className: 'text-ember' }, current.label)
+              'حماية مثالية لسيارتك • ', e('span', { className: 'text-blaze' }, current.label)
             ),
             e('p', { className: 'text-clmuted text-xs leading-relaxed mt-1' },
-              current.tag, ' مع ', BRAND_AR, ' — اسحب الصورة يميناً أو يساراً للتبديل بين الباقات.'
+              current.tag, ' مع ', BRAND_AR, ' — اسحب الصورة أفقياً بانسيابية للتنقل بين الباقات.'
             )
           ),
 
           e('button', {
             type: 'button',
             onClick: onStart,
-            className: 'w-full py-3 rounded-xl grad-blaze text-black font-black text-sm glow-blaze'
+            className: 'w-full py-3.5 rounded-xl grad-blaze text-black font-black text-sm glow-blaze'
           }, 'اطلب الآن')
         )
       ),
@@ -609,7 +629,7 @@
 
     return e('section', { id: 'order-section', className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-4' },
       e('div', { className: 'text-center' },
-        e('div', { className: 'inline-flex items-center px-3 py-1 rounded-full bg-blaze/15 border border-blaze/40 text-ember text-[11px] font-bold mb-1.5' },
+        e('div', { className: 'inline-flex items-center px-3 py-1 rounded-full bg-blaze/15 border border-blaze/45 text-ember text-[11px] font-bold mb-1.5' },
           'اطلب في أقل من دقيقة'
         ),
         e('h2', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl' }, 'اختر سيارتك')
