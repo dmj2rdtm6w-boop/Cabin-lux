@@ -688,8 +688,8 @@
         )
       ),
 
-      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3' },
-        e('div', { className: 'flex items-center justify-between' },
+      e('div', { className: 'space-y-3' },
+        e('div', { className: 'flex items-center justify-between px-1' },
           e('div', { className: 'flex items-center gap-2' },
             e('span', { className: 'w-6 h-6 rounded-full grad-crimson text-white font-black text-xs flex items-center justify-center num-ltr' }, '1'),
             e('span', { className: 'text-white font-black text-sm' }, 'اختر ماركة سيارتك')
@@ -707,7 +707,7 @@
             value: search,
             onChange: ev => setSearch(ev.target.value),
             placeholder: 'ابحث: Clio, Tiguan, Picanto...',
-            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-xs sm:text-sm outline-none focus:border-crimson'
+            className: 'w-full px-3.5 py-2.5 rounded-xl carbon-card border border-clborder text-white text-xs sm:text-sm outline-none focus:border-crimson'
           }),
           e('div', { className: 'flex gap-1.5 overflow-x-auto hide-scrollbar pb-0.5' },
             [{ k: 'all', l: 'الكل' }, { k: 'sedan', l: 'سيدان' }, { k: 'suv', l: 'SUV' }, { k: 'util', l: 'نفعية' }].map(tab => e('button', {
@@ -715,16 +715,16 @@
               type: 'button',
               onClick: () => setCat(tab.k),
               className: `px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${
-                cat === tab.k ? 'cta-fire-red text-white' : 'bg-clbg2 border border-clborder text-clmuted hover:text-white'
+                cat === tab.k ? 'cta-fire-red text-white' : 'carbon-card border border-clborder text-clmuted hover:text-white'
               }`
             }, tab.l))
           ),
-          e('div', { className: 'grid grid-cols-3 sm:grid-cols-4 gap-2' },
+          e('div', { className: 'grid grid-cols-3 sm:grid-cols-4 gap-2.5' },
             filteredBrands.map(b => e('button', {
               key: b.name,
               type: 'button',
               onClick: () => { setBrand(b.name); setModel(''); },
-              className: 'bg-clbg2 border border-clborder hover:border-crimson rounded-2xl py-4 px-2 flex flex-col items-center justify-center gap-2 text-center transition'
+              className: 'carbon-card border border-clborder hover:border-crimson rounded-2xl py-4 px-2 flex flex-col items-center justify-center gap-2 text-center transition'
             },
               e('div', { className: 'h-9 flex items-center justify-center' },
                 e(BrandEmblem, { name: b.name })
@@ -732,7 +732,7 @@
               e('span', { className: 'text-clmuted font-semibold text-xs truncate w-full' }, b.name)
             ))
           )
-        ) : e('div', { className: 'bg-clbg2 border border-crimson/60 rounded-2xl p-3.5 flex items-center justify-between glow-crimson' },
+        ) : e('div', { className: 'py-2 px-1 flex items-center justify-between border-b border-clborder/70' },
           e('div', { className: 'flex items-center gap-3' },
             e(BrandEmblem, { name: brand }),
             e('div', null,
@@ -744,46 +744,46 @@
         )
       ),
 
-      brand && e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
-        e('div', { className: 'flex items-center gap-2' },
+      brand && e('div', { className: 'space-y-2.5 pt-1 fade-in' },
+        e('div', { className: 'flex items-center gap-2 px-1' },
           e('span', { className: 'w-6 h-6 rounded-full grad-crimson text-white font-black text-xs flex items-center justify-center num-ltr' }, '2'),
           e('span', { className: 'text-white font-black text-sm' }, 'اختر الموديل')
         ),
-        e('div', { className: 'grid grid-cols-2 gap-2' },
+        e('div', { className: 'divide-y divide-clborder/70' },
           (selectedBrandObj ? selectedBrandObj.models : []).map(m => e('button', {
             key: m,
             type: 'button',
             onClick: () => setModel(m),
-            className: `px-3.5 py-3 rounded-xl border text-right transition flex items-center justify-between ${
-              model === m ? 'border-crimson bg-crimson/15 glow-crimson text-white' : 'border-clborder bg-clbg2 hover:border-clborder2 text-clmuted hover:text-white'
+            className: `w-full px-2 py-3 text-right transition flex items-center justify-between ${
+              model === m ? 'text-gold font-black' : 'text-white hover:text-crimson font-bold'
             }`
           },
-            e('span', { className: 'font-bold text-xs sm:text-sm truncate' }, m),
+            e('span', { className: 'text-xs sm:text-sm' }, m),
             model === m && e('span', { className: 'text-gold font-black text-xs' }, '✓')
           ))
         )
       ),
 
-      brand && model && e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
-        e('div', { className: 'flex items-center gap-2' },
+      brand && model && e('div', { className: 'space-y-2.5 pt-2 fade-in' },
+        e('div', { className: 'flex items-center gap-2 px-1' },
           e('span', { className: 'w-6 h-6 rounded-full grad-gold text-black font-black text-xs flex items-center justify-center num-ltr' }, '3'),
           e('span', { className: 'text-white font-black text-sm' }, 'اختر الباقة')
         ),
-        e('div', { className: 'space-y-2.5' },
+        e('div', { className: 'divide-y divide-clborder/70' },
           PACKAGES.map(p => {
             const active = pkgId === p.id;
             return e('button', {
               key: p.id,
               type: 'button',
               onClick: () => setPkgId(p.id),
-              className: `w-full p-3 rounded-2xl border text-right transition flex items-center gap-3 ${
-                active ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2 hover:border-clborder2'
+              className: `w-full py-3 px-1 text-right transition flex items-center gap-3 ${
+                active ? 'bg-crimson/10' : 'hover:bg-white/[0.02]'
               }`
             },
               e('img', {
                 src: p.img,
                 alt: p.title,
-                className: 'w-16 h-16 rounded-xl object-cover border border-clborder2 flex-shrink-0',
+                className: 'w-16 h-16 rounded-xl object-cover flex-shrink-0',
                 onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
               }),
               e('div', { className: 'flex-1 min-w-0' },
@@ -807,7 +807,7 @@
             );
           })
         ),
-        e('div', { className: 'bg-clbg2 border border-clborder rounded-xl px-3 py-2.5 flex items-center justify-between' },
+        e('div', { className: 'px-1 py-2.5 flex items-center justify-between border-t border-clborder/70' },
           e('span', { className: 'text-clmuted text-xs font-bold' }, 'السعر المختار'),
           e('span', { className: 'text-gold font-black text-lg' }, priceTag(selectedPkg.price))
         )
