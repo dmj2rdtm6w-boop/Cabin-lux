@@ -13,17 +13,18 @@
     theme: {
       extend: {
         colors: {
-          clbg: '#040506',
-          clbg2: '#080A0D',
-          clcard: '#0B0D10',
-          clcard2: '#111419',
-          clborder: '#1B2028',
-          clborder2: '#272E39',
+          clbg: '#050608',
+          clbg2: '#090B0E',
+          clcard: '#0C0E12',
+          clcard2: '#12151B',
+          clborder: '#1D222B',
+          clborder2: '#2C3340',
           cltext: '#F8FAFC',
-          clmuted: '#94A3B8',
-          blaze: '#FF5500',
-          blaze2: '#E04600',
-          ember: '#FF7A1A',
+          clmuted: '#9AA5B4',
+          crimson: '#FF2A1A',
+          crimson2: '#C81408',
+          gold: '#FBBF24',
+          gold2: '#F59E0B',
         },
         fontFamily: {
           cairo: ['Cairo', 'sans-serif'],
@@ -41,7 +42,7 @@
   html, body {
     margin: 0;
     padding: 0;
-    background-color: #040506;
+    background-color: #050608;
     color: #F8FAFC;
     font-family: 'Cairo', sans-serif;
     overflow-x: hidden;
@@ -53,21 +54,36 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse at top, rgba(255,85,0,0.14) 0%, transparent 58%),
-      radial-gradient(ellipse at bottom, rgba(224,70,0,0.08) 0%, transparent 58%);
+    background-color: #050608;
+    background-image:
+      radial-gradient(ellipse at top, rgba(255,42,26,0.14) 0%, transparent 56%),
+      radial-gradient(ellipse at bottom, rgba(251,191,36,0.06) 0%, transparent 56%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 6px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 6px);
+  }
+  .carbon-card {
+    background-color: #0C0E12;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 6px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 6px);
   }
   .glass {
-    background: rgba(11, 13, 16, 0.94);
+    background: rgba(9, 11, 14, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
-  .grad-blaze { background: linear-gradient(135deg, #FF7A1A 0%, #FF5500 55%, #CC3F00 100%); }
-  .grad-ember { background: linear-gradient(135deg, #FF9447 0%, #EA580C 100%); }
-  .glow-blaze { box-shadow: 0 0 0 1px rgba(255,85,0,0.48), 0 10px 28px -5px rgba(255,85,0,0.42); }
-  .cta-banner {
-    background: linear-gradient(90deg, #FF6B00 0%, #FF4D00 55%, #D93800 100%);
-    box-shadow: 0 8px 24px -4px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  .grad-crimson {
+    background: linear-gradient(135deg, #FF4126 0%, #FF2A1A 52%, #B91005 100%);
+  }
+  .grad-gold {
+    background: linear-gradient(135deg, #FDE047 0%, #FBBF24 55%, #D97706 100%);
+  }
+  .glow-crimson {
+    box-shadow: 0 0 0 1px rgba(255,42,26,0.55), 0 0 18px -2px rgba(255,42,26,0.45);
+  }
+  .cta-fire-red {
+    background: linear-gradient(90deg, #FF3B1F 0%, #FF1E0E 55%, #BD0E03 100%);
+    box-shadow: 0 8px 26px -4px rgba(255, 30, 14, 0.52), 0 0 0 1px rgba(255, 75, 50, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   }
   .slider-track {
     display: flex;
@@ -75,7 +91,7 @@
     will-change: transform;
   }
   .slider-smooth {
-    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .num-ltr {
     direction: ltr;
@@ -105,10 +121,10 @@
   const BRAND_AR = "برايم كابين ديزاد";
 
   const IMAGES = {
-    floor: "https://i.ibb.co/W4V8wSnN/IMG-1697.jpg",
-    trunk: "https://i.ibb.co/84TDdMVv/IMG-1698.jpg",
-    full: "https://i.ibb.co/L7k26X8/IMG-1699.jpg",
-    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23040506'/%3E%3Ctext x='300' y='300' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%23FF5500' text-anchor='middle' dy='.3em'%3EPRIME CABIN DZ 7D%3C/text%3E%3C/svg%3E"
+    full: "https://i.ibb.co/cK5BVxrP/C06588-B4-33-AE-48-B8-9-AFC-82-BFD9-C6-A404.png",
+    floor: "https://i.ibb.co/DHZJDfGx/FCA732-E1-4739-4-C8-C-BE06-DE7-D35456439.png",
+    trunk: "https://i.ibb.co/jv9MJCmR/BBA8-D5-CB-B00-F-48-F9-AA0-C-FE128-D434-D5-D.png",
+    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23050608'/%3E%3Ctext x='300' y='300' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%23FF2A1A' text-anchor='middle' dy='.3em'%3EPRIME CABIN DZ 7D%3C/text%3E%3C/svg%3E"
   };
 
   const GALLERY_SLIDES = [
@@ -213,9 +229,9 @@
   };
 
   const PACKAGES = [
-    { id:"floor", title:"أمام + خلف", subtitle:"الطقم الكامل لداخل السيارة", price:7600, old:9900, badge:"الأكثر طلباً", badgeColor:"blaze", img: IMAGES.floor },
-    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"عرض متكامل", badgeColor:"ember", img: IMAGES.full },
-    { id:"trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"", badgeColor:"", img: IMAGES.trunk }
+    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"عرض متكامل", img: IMAGES.full },
+    { id:"floor", title:"أمام + خلف", subtitle:"الطقم الكامل لداخل السيارة", price:7600, old:9900, badge:"الأكثر طلباً", img: IMAGES.floor },
+    { id:"trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"توفير ذكي", img: IMAGES.trunk }
   ];
 
   const WHY_ITEMS = [
@@ -342,7 +358,7 @@
     }
 
     return e('div', {
-      className: 'h-8 px-2 rounded-lg bg-clcard border border-clborder2 flex items-center justify-center'
+      className: 'h-8 px-2 rounded-lg carbon-card border border-clborder2 flex items-center justify-center'
     },
       e('span', { className: 'text-white font-tajawal font-black text-xs tracking-wide num-ltr' }, name)
     );
@@ -359,7 +375,7 @@
       const t = setInterval(() => setI(v => (v + 1) % msgs.length), 3200);
       return () => clearInterval(t);
     }, []);
-    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-extrabold text-ember' }, msgs[i]);
+    return e('div', { className: 'bg-clbg2 border-b border-clborder px-3 py-2 text-center text-[11px] font-extrabold text-gold' }, msgs[i]);
   }
 
   function Header({ onScrollOrder }) {
@@ -373,45 +389,84 @@
           className: 'w-9 h-9 rounded-full bg-clcard2 border border-clborder2 flex items-center justify-center text-[#25D366] font-black text-xs'
         }, 'WA'),
         e('div', { className: 'flex items-center gap-2' },
-          e('div', { className: 'w-9 h-9 rounded-xl grad-blaze flex items-center justify-center font-black text-black text-xs glow-blaze num-ltr' }, 'PC'),
+          e('div', { className: 'w-9 h-9 rounded-xl grad-crimson flex items-center justify-center font-black text-white text-xs glow-crimson num-ltr' }, 'PC'),
           e('div', { className: 'leading-tight text-center' },
             e('div', { className: 'font-tajawal font-black text-white text-sm sm:text-base tracking-wide num-ltr' },
-              'PRIME ', e('span', { className: 'text-blaze' }, 'CABIN DZ')
+              'PRIME ', e('span', { className: 'text-crimson' }, 'CABIN DZ')
             ),
-            e('div', { className: 'text-[10px] text-ember font-bold' }, BRAND_AR)
+            e('div', { className: 'text-[10px] text-gold font-bold' }, BRAND_AR)
           )
         ),
         e('button', {
           type: 'button',
           onClick: onScrollOrder,
-          className: 'px-3.5 py-1.5 rounded-xl cta-banner text-white font-black text-xs'
+          className: 'px-3.5 py-1.5 rounded-xl cta-fire-red text-white font-black text-xs'
         }, 'اطلب')
       )
     );
   }
 
   function HeroSection({ onStart }) {
-    const [slideIdx, setSlideIdx] = useState(0);
+    const total = GALLERY_SLIDES.length;
+    const loopSlides = useMemo(() => [
+      GALLERY_SLIDES[total - 1],
+      ...GALLERY_SLIDES,
+      GALLERY_SLIDES[0]
+    ], [total]);
+
+    const [trackIdx, setTrackIdx] = useState(1);
+    const [animEnabled, setAnimEnabled] = useState(true);
     const [paused, setPaused] = useState(false);
     const [dragPct, setDragPct] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
+
     const startXRef = useRef(null);
     const widthRef = useRef(1);
-    const total = GALLERY_SLIDES.length;
-    const current = GALLERY_SLIDES[slideIdx];
+    const trackIdxRef = useRef(1);
+    trackIdxRef.current = trackIdx;
+
+    const realIdx = ((trackIdx - 1) % total + total) % total;
+    const current = GALLERY_SLIDES[realIdx];
 
     useEffect(() => {
       if (paused || isDragging) return;
       const timer = setInterval(() => {
-        setSlideIdx(prev => (prev + 1) % total);
+        setAnimEnabled(true);
+        setTrackIdx(prev => prev + 1);
       }, 3600);
       return () => clearInterval(timer);
-    }, [paused, isDragging, total]);
+    }, [paused, isDragging]);
 
-    const goNext = () => setSlideIdx(i => (i + 1) % total);
-    const goPrev = () => setSlideIdx(i => (i - 1 + total) % total);
+    const handleTransitionEnd = () => {
+      const idx = trackIdxRef.current;
+      if (idx >= total + 1) {
+        setAnimEnabled(false);
+        setTrackIdx(1);
+      } else if (idx <= 0) {
+        setAnimEnabled(false);
+        setTrackIdx(total);
+      }
+    };
+
+    const goStep = (delta) => {
+      setAnimEnabled(true);
+      setTrackIdx(prev => prev + delta);
+    };
+
+    const jumpToRealSlide = (targetRealIdx) => {
+      setAnimEnabled(true);
+      setTrackIdx(targetRealIdx + 1);
+    };
 
     const handleGestureStart = (clientX, boxEl) => {
+      const currentIdx = trackIdxRef.current;
+      if (currentIdx >= total + 1) {
+        setAnimEnabled(false);
+        setTrackIdx(1);
+      } else if (currentIdx <= 0) {
+        setAnimEnabled(false);
+        setTrackIdx(total);
+      }
       startXRef.current = clientX;
       widthRef.current = (boxEl && boxEl.clientWidth) ? boxEl.clientWidth : 360;
       setIsDragging(true);
@@ -422,24 +477,25 @@
       if (!isDragging || startXRef.current === null) return;
       const deltaX = clientX - startXRef.current;
       const pct = (deltaX / widthRef.current) * 100;
-      setDragPct(Math.max(-35, Math.min(35, pct)));
+      setDragPct(Math.max(-95, Math.min(95, pct)));
     };
 
     const handleGestureEnd = (clientX) => {
       if (!isDragging || startXRef.current === null) return;
       const endX = typeof clientX === 'number' ? clientX : startXRef.current;
       const deltaX = endX - startXRef.current;
-      if (Math.abs(deltaX) > 36) {
-        if (deltaX < 0) goNext();
-        else goPrev();
-      }
       startXRef.current = null;
       setIsDragging(false);
       setDragPct(0);
+      setAnimEnabled(true);
+      if (Math.abs(deltaX) > 34) {
+        if (deltaX < 0) goStep(1);
+        else goStep(-1);
+      }
       setPaused(false);
     };
 
-    const trackTranslatePct = (slideIdx * 100) - dragPct;
+    const trackTranslatePct = (trackIdx * 100) - dragPct;
 
     return e('section', { className: 'px-3 pt-2 pb-2 max-w-2xl mx-auto space-y-3' },
       e('div', {
@@ -475,33 +531,34 @@
         }
       },
         e('div', {
-          className: `slider-track items-center ${isDragging ? '' : 'slider-smooth'}`,
+          onTransitionEnd: handleTransitionEnd,
+          className: `slider-track items-center ${(!isDragging && animEnabled) ? 'slider-smooth' : ''}`,
           style: { transform: `translate3d(-${trackTranslatePct}%, 0, 0)` }
         },
-          GALLERY_SLIDES.map(slide => e('div', {
-            key: slide.id,
+          loopSlides.map((slide, i) => e('div', {
+            key: `${slide.id}-${i}`,
             className: 'w-full flex-shrink-0 flex items-center justify-center'
           },
             e('img', {
               src: slide.img,
               alt: slide.label,
               draggable: false,
-              className: 'w-full max-h-[460px] object-contain pointer-events-none',
+              className: 'w-full max-h-[470px] object-contain pointer-events-none',
               onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
             })
           ))
         ),
 
         e('div', {
-          className: 'absolute top-2.5 left-2.5 bg-clcard/90 border border-clborder2 text-white text-[11px] font-black px-2.5 py-1 rounded-full num-ltr pointer-events-none'
-        }, `${slideIdx + 1} / ${total}`),
+          className: 'absolute top-2.5 left-2.5 carbon-card border border-clborder2 text-gold text-[11px] font-black px-2.5 py-1 rounded-full num-ltr pointer-events-none'
+        }, `${realIdx + 1} / ${total}`),
 
         e('div', {
-          className: 'mt-2 flex items-center justify-center gap-2 pointer-events-none'
+          className: 'mt-2.5 flex items-center justify-center gap-2 pointer-events-none'
         },
           GALLERY_SLIDES.map((s, i) => e('span', {
             key: s.id,
-            className: `h-1.5 rounded-full transition-all duration-300 ${slideIdx === i ? 'w-6 bg-blaze' : 'w-2 bg-clmuted/45'}`
+            className: `h-1.5 rounded-full transition-all duration-300 ${realIdx === i ? 'w-6 bg-crimson' : 'w-2 bg-clmuted/40'}`
           }))
         )
       ),
@@ -512,31 +569,31 @@
             GALLERY_SLIDES.map((s, idx) => e('button', {
               key: s.id,
               type: 'button',
-              onClick: () => setSlideIdx(idx),
+              onClick: () => jumpToRealSlide(idx),
               className: `px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                slideIdx === idx ? 'cta-banner text-white' : 'bg-clcard border border-clborder text-clmuted hover:text-white'
+                realIdx === idx ? 'cta-fire-red text-white' : 'carbon-card border border-clborder text-clmuted hover:text-white'
               }`
             }, s.label))
           ),
           e('div', { className: 'text-left' },
-            e('div', { className: 'text-ember font-black text-base leading-tight' }, priceTag(current.price)),
+            e('div', { className: 'text-gold font-black text-base leading-tight' }, priceTag(current.price)),
             e('div', { className: 'text-clmuted text-[11px] line-through num-ltr' }, `${fmt(current.oldPrice)} د.ج`)
           )
         ),
 
         e('div', null,
           e('h1', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl leading-snug' },
-            'حماية مثالية لسيارتك • ', e('span', { className: 'text-blaze' }, current.label)
+            'حماية مثالية لسيارتك • ', e('span', { className: 'text-crimson' }, current.label)
           ),
           e('p', { className: 'text-clmuted text-xs leading-relaxed mt-1' },
-            current.tag, ' مع ', BRAND_AR, ' — اسحب الصورة أفقياً بانسيابية للتنقل بين الباقات.'
+            current.tag, ' مع ', BRAND_AR, ' — اسحب يميناً أو يساراً بانسيابية للتنقل المستمر بين الباقات.'
           )
         ),
 
         e('button', {
           type: 'button',
           onClick: onStart,
-          className: 'w-full py-3.5 rounded-xl cta-banner text-white font-black text-base tracking-wide'
+          className: 'w-full py-3.5 rounded-xl cta-fire-red text-white font-black text-base tracking-wide'
         }, 'اطلب الآن')
       ),
 
@@ -548,10 +605,10 @@
           { title: "تبديل خلال 7 أيام", sub: "إذا ما عجبكش المقاس" }
         ].map((item, i) => e('div', {
           key: i,
-          className: 'bg-clcard border border-clborder rounded-xl p-3'
+          className: 'carbon-card border border-clborder rounded-xl p-3'
         },
           e('div', { className: 'text-white font-bold text-xs' }, item.title),
-          e('div', { className: 'text-clmuted text-[10px] mt-0.5' }, item.sub)
+          e('div', { className: 'text-gold text-[10px] font-semibold mt-0.5' }, item.sub)
         ))
       )
     );
@@ -560,7 +617,7 @@
   function OrderConfigurator({ onSubmitOrder }) {
     const [brand, setBrand] = useState(null);
     const [model, setModel] = useState('');
-    const [pkgId, setPkgId] = useState('floor');
+    const [pkgId, setPkgId] = useState('full');
     const [search, setSearch] = useState('');
     const [cat, setCat] = useState('all');
 
@@ -629,22 +686,24 @@
 
     return e('section', { id: 'order-section', className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-4' },
       e('div', { className: 'text-center' },
-        e('div', { className: 'inline-flex items-center px-3 py-1 rounded-full bg-blaze/15 border border-blaze/45 text-ember text-[11px] font-bold mb-1.5' },
+        e('div', { className: 'inline-flex items-center px-3 py-1 rounded-full bg-crimson/15 border border-crimson/55 text-gold text-[11px] font-bold mb-1.5 glow-crimson' },
           'اطلب في أقل من دقيقة'
         ),
-        e('h2', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl' }, 'اختر سيارتك')
+        e('h2', { className: 'font-tajawal font-black text-white text-xl sm:text-2xl' },
+          'اختر ', e('span', { className: 'text-crimson' }, 'سيارتك')
+        )
       ),
 
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3' },
+      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3' },
         e('div', { className: 'flex items-center justify-between' },
           e('div', { className: 'flex items-center gap-2' },
-            e('span', { className: 'w-6 h-6 rounded-full grad-blaze text-black font-black text-xs flex items-center justify-center num-ltr' }, '1'),
+            e('span', { className: 'w-6 h-6 rounded-full grad-crimson text-white font-black text-xs flex items-center justify-center num-ltr' }, '1'),
             e('span', { className: 'text-white font-black text-sm' }, 'اختر ماركة سيارتك')
           ),
           brand && e('button', {
             type: 'button',
             onClick: () => { setBrand(null); setModel(''); },
-            className: 'text-xs font-bold text-ember'
+            className: 'text-xs font-bold text-gold'
           }, 'تغيير الماركة')
         ),
 
@@ -654,7 +713,7 @@
             value: search,
             onChange: ev => setSearch(ev.target.value),
             placeholder: 'ابحث: Clio, Tiguan, Picanto...',
-            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-xs sm:text-sm outline-none focus:border-blaze'
+            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-xs sm:text-sm outline-none focus:border-crimson'
           }),
           e('div', { className: 'flex gap-1.5 overflow-x-auto hide-scrollbar pb-0.5' },
             [{ k: 'all', l: 'الكل' }, { k: 'sedan', l: 'سيدان' }, { k: 'suv', l: 'SUV' }, { k: 'util', l: 'نفعية' }].map(tab => e('button', {
@@ -662,7 +721,7 @@
               type: 'button',
               onClick: () => setCat(tab.k),
               className: `px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${
-                cat === tab.k ? 'cta-banner text-white' : 'bg-clbg2 border border-clborder text-clmuted hover:text-white'
+                cat === tab.k ? 'cta-fire-red text-white' : 'bg-clbg2 border border-clborder text-clmuted hover:text-white'
               }`
             }, tab.l))
           ),
@@ -671,7 +730,7 @@
               key: b.name,
               type: 'button',
               onClick: () => { setBrand(b.name); setModel(''); },
-              className: 'bg-clbg2 border border-clborder hover:border-blaze rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 text-center transition'
+              className: 'bg-clbg2 border border-clborder hover:border-crimson rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 text-center transition'
             },
               e('div', { className: 'h-9 flex items-center justify-center' },
                 e(BrandEmblem, { name: b.name })
@@ -680,7 +739,7 @@
               e('span', { className: 'text-clmuted text-[9px] truncate w-full' }, b.ar)
             ))
           )
-        ) : e('div', { className: 'bg-clbg2 border border-blaze/50 rounded-xl p-3 flex items-center justify-between' },
+        ) : e('div', { className: 'bg-clbg2 border border-crimson/60 rounded-xl p-3 flex items-center justify-between glow-crimson' },
           e('div', { className: 'flex items-center gap-2.5' },
             e(BrandEmblem, { name: brand }),
             e('div', null,
@@ -688,13 +747,13 @@
               e('div', { className: 'text-clmuted text-[11px]' }, selectedBrandObj ? selectedBrandObj.ar : '')
             )
           ),
-          e('span', { className: 'text-ember text-xs font-bold' }, 'تم الاختيار')
+          e('span', { className: 'text-gold text-xs font-bold' }, 'تم الاختيار')
         )
       ),
 
-      brand && e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
+      brand && e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
         e('div', { className: 'flex items-center gap-2' },
-          e('span', { className: 'w-6 h-6 rounded-full grad-blaze text-black font-black text-xs flex items-center justify-center num-ltr' }, '2'),
+          e('span', { className: 'w-6 h-6 rounded-full grad-crimson text-white font-black text-xs flex items-center justify-center num-ltr' }, '2'),
           e('span', { className: 'text-white font-black text-sm' }, 'اختر الموديل')
         ),
         e('div', { className: 'grid grid-cols-2 gap-2' },
@@ -703,18 +762,18 @@
             type: 'button',
             onClick: () => setModel(m),
             className: `p-3 rounded-xl border text-right transition ${
-              model === m ? 'border-blaze bg-blaze/15' : 'border-clborder bg-clbg2 hover:border-clborder2'
+              model === m ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2 hover:border-clborder2'
             }`
           },
             e('div', { className: 'text-white font-bold text-xs sm:text-sm truncate' }, m),
-            e('div', { className: 'text-clmuted text-[10px] mt-0.5' }, 'ابتداءً من ', priceTag(7600))
+            e('div', { className: 'text-gold text-[10px] font-semibold mt-0.5' }, 'ابتداءً من ', priceTag(3900))
           ))
         )
       ),
 
-      brand && model && e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
+      brand && model && e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 fade-in' },
         e('div', { className: 'flex items-center gap-2' },
-          e('span', { className: 'w-6 h-6 rounded-full grad-ember text-black font-black text-xs flex items-center justify-center num-ltr' }, '3'),
+          e('span', { className: 'w-6 h-6 rounded-full grad-gold text-black font-black text-xs flex items-center justify-center num-ltr' }, '3'),
           e('span', { className: 'text-white font-black text-sm' }, 'اختر الباقة')
         ),
         e('div', { className: 'space-y-2.5' },
@@ -725,33 +784,31 @@
               type: 'button',
               onClick: () => setPkgId(p.id),
               className: `w-full p-3 rounded-2xl border text-right transition flex items-center gap-3 ${
-                active ? 'border-blaze bg-blaze/15' : 'border-clborder bg-clbg2 hover:border-clborder2'
+                active ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2 hover:border-clborder2'
               }`
             },
               e('img', {
                 src: p.img,
                 alt: p.title,
-                className: 'w-16 h-16 rounded-xl object-cover border border-clborder flex-shrink-0',
+                className: 'w-16 h-16 rounded-xl object-cover border border-clborder2 flex-shrink-0',
                 onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
               }),
               e('div', { className: 'flex-1 min-w-0' },
                 e('div', { className: 'flex items-center gap-2 flex-wrap' },
                   e('span', { className: 'text-white font-black text-sm' }, p.title),
                   p.badge && e('span', {
-                    className: `text-[9px] font-black px-2 py-0.5 rounded-md ${
-                      p.badgeColor === 'blaze' ? 'bg-blaze text-black' : 'bg-ember text-black'
-                    }`
+                    className: 'text-[9px] font-black px-2 py-0.5 rounded-md grad-gold text-black'
                   }, p.badge)
                 ),
                 e('div', { className: 'text-clmuted text-[11px] mt-0.5' }, p.subtitle),
                 e('div', { className: 'flex items-center gap-2 mt-1' },
-                  e('span', { className: 'text-ember font-black text-base' }, priceTag(p.price)),
+                  e('span', { className: 'text-gold font-black text-base' }, priceTag(p.price)),
                   e('span', { className: 'text-clmuted text-xs line-through num-ltr' }, fmt(p.old))
                 )
               ),
               e('div', {
                 className: `w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  active ? 'bg-blaze text-black font-black text-xs' : 'border border-clborder2'
+                  active ? 'grad-crimson text-white font-black text-xs' : 'border border-clborder2'
                 }`
               }, active ? '✓' : '')
             );
@@ -759,12 +816,14 @@
         ),
         e('div', { className: 'bg-clbg2 border border-clborder rounded-xl px-3 py-2.5 flex items-center justify-between' },
           e('span', { className: 'text-clmuted text-xs font-bold' }, 'السعر المختار'),
-          e('span', { className: 'text-ember font-black text-lg' }, priceTag(selectedPkg.price))
+          e('span', { className: 'text-gold font-black text-lg' }, priceTag(selectedPkg.price))
         )
       ),
 
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3' },
-        e('h3', { className: 'font-tajawal font-black text-white text-base' }, 'معلومات التوصيل'),
+      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3' },
+        e('h3', { className: 'font-tajawal font-black text-white text-base' },
+          'معلومات ', e('span', { className: 'text-crimson' }, 'التوصيل')
+        ),
 
         e('div', null,
           e('label', { className: 'block text-xs font-bold text-clmuted mb-1' }, 'الاسم الكامل'),
@@ -773,20 +832,20 @@
             value: name,
             onChange: ev => setName(ev.target.value),
             placeholder: 'مثال: محمد بن علي',
-            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-blaze'
+            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-crimson'
           })
         ),
 
         e('div', null,
           e('label', { className: 'block text-xs font-bold text-clmuted mb-1' }, 'رقم الهاتف'),
           e('div', { className: 'flex gap-2' },
-            e('span', { className: 'px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-clmuted font-bold text-sm num-ltr' }, '+213'),
+            e('span', { className: 'px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-gold font-bold text-sm num-ltr' }, '+213'),
             e('input', {
               type: 'tel',
               value: phone,
               onChange: ev => setPhone(ev.target.value.replace(/\D/g, '').slice(0, 10)),
               placeholder: '0550 12 34 56',
-              className: 'flex-1 px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-blaze num-ltr'
+              className: 'flex-1 px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-crimson num-ltr'
             })
           ),
           e('div', { className: 'text-[10px] text-clmuted mt-1' }, 'يفضل رقم فيه واتساب')
@@ -798,7 +857,7 @@
             e('select', {
               value: wilaya,
               onChange: ev => { setWilaya(ev.target.value); setCommune(''); },
-              className: 'w-full px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-blaze'
+              className: 'w-full px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-crimson'
             },
               e('option', { value: '' }, 'اختر الولاية'),
               Object.keys(WILAYAS).map(w => e('option', { key: w, value: w }, w))
@@ -810,7 +869,7 @@
               value: commune,
               onChange: ev => setCommune(ev.target.value),
               disabled: !wilaya,
-              className: 'w-full px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-blaze disabled:opacity-50'
+              className: 'w-full px-3 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-crimson disabled:opacity-50'
             },
               e('option', { value: '' }, wilaya ? 'اختر البلدية' : 'اختر الولاية أولاً'),
               wilaya && (COMMUNES[wilaya] || []).map(c => e('option', { key: c, value: c }, c))
@@ -825,20 +884,20 @@
               type: 'button',
               onClick: () => setDelType('home'),
               className: `p-3 rounded-xl border text-center transition ${
-                delType === 'home' ? 'border-blaze bg-blaze/15' : 'border-clborder bg-clbg2'
+                delType === 'home' ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2'
               }`
             },
-              e('div', { className: 'inline-block text-[9px] font-black bg-blaze text-black px-2 py-0.5 rounded mb-1' }, 'الأكثر طلباً'),
+              e('div', { className: 'inline-block text-[9px] font-black grad-gold text-black px-2 py-0.5 rounded mb-1' }, 'الأكثر طلباً'),
               e('div', { className: 'text-white text-xs font-bold' }, 'التوصيل للمنزل')
             ),
             e('button', {
               type: 'button',
               onClick: () => setDelType('office'),
               className: `p-3 rounded-xl border text-center transition ${
-                delType === 'office' ? 'border-blaze bg-blaze/15' : 'border-clborder bg-clbg2'
+                delType === 'office' ? 'border-crimson bg-crimson/15 glow-crimson' : 'border-clborder bg-clbg2'
               }`
             },
-              e('div', { className: 'inline-block text-[9px] font-black bg-ember text-black px-2 py-0.5 rounded mb-1' }, 'أقل تكلفة'),
+              e('div', { className: 'inline-block text-[9px] font-black grad-gold text-black px-2 py-0.5 rounded mb-1' }, 'أقل تكلفة'),
               e('div', { className: 'text-white text-xs font-bold' }, 'التوصيل للمكتب')
             )
           )
@@ -850,13 +909,13 @@
             e('button', {
               type: 'button',
               onClick: () => setQty(q => Math.max(1, q - 1)),
-              className: 'w-8 h-8 rounded-lg bg-clcard border border-clborder text-white font-black'
+              className: 'w-8 h-8 rounded-lg carbon-card border border-clborder2 text-white font-black'
             }, '−'),
-            e('span', { className: 'w-7 text-center text-white font-black num-ltr' }, qty),
+            e('span', { className: 'w-7 text-center text-gold font-black num-ltr' }, qty),
             e('button', {
               type: 'button',
               onClick: () => setQty(q => Math.min(10, q + 1)),
-              className: 'w-8 h-8 rounded-lg bg-clcard border border-clborder text-white font-black'
+              className: 'w-8 h-8 rounded-lg carbon-card border border-clborder2 text-white font-black'
             }, '+')
           )
         ),
@@ -868,7 +927,7 @@
             className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder flex items-center justify-between text-xs font-bold text-white'
           },
             e('span', null, 'عندك كود تخفيض؟'),
-            e('span', { className: 'text-clmuted' }, couponOpen ? '−' : '+')
+            e('span', { className: 'text-gold font-black' }, couponOpen ? '−' : '+')
           ),
           couponOpen && e('div', { className: 'mt-2 flex gap-2' },
             e('input', {
@@ -876,17 +935,17 @@
               value: couponCode,
               onChange: ev => setCouponCode(ev.target.value),
               placeholder: 'أدخل كود التخفيض',
-              className: 'flex-1 px-3 py-2 rounded-xl bg-clbg2 border border-clborder text-white text-xs outline-none focus:border-blaze'
+              className: 'flex-1 px-3 py-2 rounded-xl bg-clbg2 border border-clborder text-white text-xs outline-none focus:border-crimson'
             }),
             e('button', {
               type: 'button',
               onClick: handleCoupon,
-              className: 'px-4 py-2 rounded-xl cta-banner text-white font-black text-xs'
+              className: 'px-4 py-2 rounded-xl cta-fire-red text-white font-black text-xs'
             }, 'تطبيق')
           )
         ),
 
-        errMsg && e('div', { className: 'bg-clbg2 border border-blaze/50 text-ember text-xs font-bold rounded-xl px-3 py-2 text-center' }, errMsg),
+        errMsg && e('div', { className: 'bg-clbg2 border border-crimson/60 text-gold text-xs font-bold rounded-xl px-3 py-2 text-center' }, errMsg),
 
         e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-3.5 space-y-2' },
           e('div', { className: 'flex justify-between text-xs text-clmuted' },
@@ -897,20 +956,20 @@
             e('span', null, 'التوصيل'),
             e('span', { className: 'text-white font-bold' }, wilaya ? (WILAYAS[wilaya] === null ? 'غير متوفر' : priceTag(shipCost)) : 'اختر الولاية')
           ),
-          discount > 0 && e('div', { className: 'flex justify-between text-xs text-ember' },
+          discount > 0 && e('div', { className: 'flex justify-between text-xs text-gold' },
             e('span', null, 'التخفيض (', e('span', { className: 'num-ltr' }, `${discount}%`), ')'),
             e('span', { className: 'font-bold num-ltr' }, `-${fmt(discAmount)} د.ج`)
           ),
-          e('div', { className: 'border-t border-dashed border-clborder pt-2.5 flex items-center justify-between' },
+          e('div', { className: 'border-t border-dashed border-clborder2 pt-2.5 flex items-center justify-between' },
             e('span', { className: 'text-white font-black text-sm' }, 'المجموع'),
-            e('span', { className: 'text-ember font-black text-xl' }, priceTag(finalTotal))
+            e('span', { className: 'text-gold font-black text-xl' }, priceTag(finalTotal))
           )
         ),
 
         e('button', {
           type: 'button',
           onClick: handleConfirm,
-          className: 'w-full py-3.5 rounded-xl cta-banner text-white font-black text-sm sm:text-base'
+          className: 'w-full py-3.5 rounded-xl cta-fire-red text-white font-black text-sm sm:text-base'
         }, 'أكد الطلب الآن'),
 
         e('p', { className: 'text-center text-[10px] text-clmuted' },
@@ -926,34 +985,40 @@
     return e('section', { className: 'px-4 pt-4 pb-6 max-w-2xl mx-auto space-y-5' },
       e('div', { className: 'space-y-3' },
         e('div', { className: 'text-center' },
-          e('div', { className: 'text-ember text-xs font-bold' }, `علاش ${BRAND_AR}؟`),
-          e('h2', { className: 'font-tajawal font-black text-white text-xl' }, 'كل ما تحتاجو سيارتك')
+          e('div', { className: 'text-gold text-xs font-bold' }, `علاش ${BRAND_AR}؟`),
+          e('h2', { className: 'font-tajawal font-black text-white text-xl' },
+            'كل ما تحتاجو ', e('span', { className: 'text-crimson' }, 'سيارتك')
+          )
         ),
         e('div', { className: 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' },
-          WHY_ITEMS.map((item, i) => e('div', { key: i, className: 'bg-clcard border border-clborder rounded-2xl p-3.5 space-y-1.5' },
+          WHY_ITEMS.map((item, i) => e('div', { key: i, className: 'carbon-card border border-clborder rounded-2xl p-3.5 space-y-1.5' },
             e('div', { className: 'text-white font-black text-sm' }, item.title),
             e('div', { className: 'text-clmuted text-xs leading-relaxed' }, item.desc)
           ))
         )
       ),
 
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3' },
+      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3' },
         e('div', { className: 'text-center' },
-          e('div', { className: 'text-blaze text-xs font-bold' }, 'تقنية ', e('span', { className: 'num-ltr' }, '7D')),
-          e('h2', { className: 'font-tajawal font-black text-white text-lg sm:text-xl' }, '7 طبقات تحمي أرضية سيارتك')
+          e('div', { className: 'text-gold text-xs font-bold' }, 'تقنية ', e('span', { className: 'num-ltr' }, '7D')),
+          e('h2', { className: 'font-tajawal font-black text-white text-lg sm:text-xl' },
+            '7 طبقات تحمي ', e('span', { className: 'text-crimson' }, 'أرضية سيارتك')
+          )
         ),
         e('div', { className: 'space-y-2' },
           LAYERS.map((layer, i) => e('div', { key: i, className: 'bg-clbg2 border border-clborder rounded-xl px-3.5 py-2.5 flex items-center gap-3' },
-            e('span', { className: 'w-6 h-6 rounded-lg grad-blaze text-black font-black text-xs flex items-center justify-center flex-shrink-0 num-ltr' }, i + 1),
+            e('span', { className: 'w-6 h-6 rounded-lg grad-crimson text-white font-black text-xs flex items-center justify-center flex-shrink-0 num-ltr' }, i + 1),
             e('span', { className: 'text-white font-bold text-xs sm:text-sm' }, layer)
           ))
         )
       ),
 
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3' },
+      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3' },
         e('div', { className: 'text-center' },
-          e('div', { className: 'text-ember text-xs font-bold' }, 'عندك سؤال؟'),
-          e('h2', { className: 'font-tajawal font-black text-white text-lg sm:text-xl' }, 'الأسئلة الشائعة')
+          e('div', { className: 'text-gold text-xs font-bold' }, 'عندك سؤال؟'),
+          e('h2', { className: 'font-tajawal font-black text-white text-lg sm:text-xl' },
+            'الأسئلة ', e('span', { className: 'text-crimson' }, 'الشائعة')
+          )
         ),
         e('div', { className: 'space-y-2' },
           FAQS.map((f, i) => {
@@ -965,7 +1030,7 @@
                 className: 'w-full px-3.5 py-3 flex items-center justify-between text-right gap-2'
               },
                 e('span', { className: 'text-white font-bold text-xs sm:text-sm' }, f.q),
-                e('span', { className: 'text-ember font-black text-base flex-shrink-0' }, isOpen ? '−' : '+')
+                e('span', { className: 'text-gold font-black text-base flex-shrink-0' }, isOpen ? '−' : '+')
               ),
               isOpen && e('div', { className: 'px-3.5 pb-3 text-clmuted text-xs leading-relaxed border-t border-clborder/60 pt-2' }, f.a)
             );
@@ -973,20 +1038,20 @@
         )
       ),
 
-      e('div', { className: 'bg-clcard border border-clborder rounded-2xl p-4 space-y-3 text-center' },
-        e('div', { className: 'inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-clbg2 border border-clborder' },
-          e('span', { className: 'font-tajawal font-black text-white text-sm num-ltr' }, 'PRIME ', e('span', { className: 'text-blaze' }, 'CABIN DZ')),
-          e('span', { className: 'text-ember font-black text-xs num-ltr' }, '7D')
+      e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 text-center' },
+        e('div', { className: 'inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-clbg2 border border-crimson/50 glow-crimson' },
+          e('span', { className: 'font-tajawal font-black text-white text-sm num-ltr' }, 'PRIME ', e('span', { className: 'text-crimson' }, 'CABIN DZ')),
+          e('span', { className: 'text-gold font-black text-xs num-ltr' }, '7D')
         ),
         e('div', { className: 'space-y-1 text-xs text-clmuted' },
           e('div', { className: 'text-white font-bold' }, 'خدمة الزبائن • ', BRAND_AR),
-          e('div', { className: 'num-ltr text-ember font-bold' }, '0563 73 30 80'),
+          e('div', { className: 'num-ltr text-gold font-bold' }, '0563 73 30 80'),
           e('div', { className: 'num-ltr' }, '6/7 • 09:00 – 18:00')
         ),
         e('button', {
           type: 'button',
           onClick: onScrollOrder,
-          className: 'w-full py-3.5 rounded-xl cta-banner text-white font-black text-sm'
+          className: 'w-full py-3.5 rounded-xl cta-fire-red text-white font-black text-sm'
         }, 'اطلب الآن'),
         e('div', { className: 'pt-2 border-t border-clborder text-[11px] text-clmuted' },
           '© ', e('span', { className: 'num-ltr' }, '2026'), ' ', BRAND_TITLE, '. جميع الحقوق محفوظة'
@@ -1002,16 +1067,16 @@
       `طلب جديد ${BRAND_TITLE} #${code}\nالاسم: ${order.name}\nالهاتف: +213${order.phone}\nالسيارة: ${order.brand} - ${order.model}\nالباقة: ${order.pkgTitle} (x${order.qty})\nالولاية: ${order.wilaya} - ${order.commune}\nالتوصيل: ${order.delType === 'home' ? 'للمنزل' : 'للمكتب'}\nالمجموع: ${fmt(order.total)} د.ج`
     );
 
-    return e('div', { className: 'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-in' },
-      e('div', { className: 'bg-clcard border border-clborder rounded-3xl p-5 max-w-sm w-full text-center space-y-3' },
-        e('div', { className: 'w-16 h-16 rounded-full grad-blaze mx-auto flex items-center justify-center text-black font-black text-2xl glow-blaze' }, '✓'),
+    return e('div', { className: 'fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 fade-in' },
+      e('div', { className: 'carbon-card border border-crimson/60 rounded-3xl p-5 max-w-sm w-full text-center space-y-3 glow-crimson' },
+        e('div', { className: 'w-16 h-16 rounded-full grad-crimson mx-auto flex items-center justify-center text-white font-black text-2xl glow-crimson' }, '✓'),
         e('h3', { className: 'font-tajawal font-black text-white text-xl' }, 'تم تسجيل طلبك بنجاح!'),
         e('p', { className: 'text-clmuted text-xs leading-relaxed' }, `سيتصل بك فريق ${BRAND_AR} قريباً لتأكيد الطلب والتوصيل.`),
         e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-3 space-y-1 text-xs' },
           e('div', { className: 'text-clmuted' }, 'رقم الطلب'),
-          e('div', { className: 'text-ember font-black text-base num-ltr' }, `#${code}`),
+          e('div', { className: 'text-gold font-black text-base num-ltr' }, `#${code}`),
           e('div', { className: 'text-clmuted pt-1' }, 'المجموع الكلي'),
-          e('div', { className: 'text-blaze font-black text-lg' }, priceTag(order.total))
+          e('div', { className: 'text-gold font-black text-lg' }, priceTag(order.total))
         ),
         e('a', {
           href: `https://wa.me/213000000000?text=${waMsg}`,
@@ -1022,7 +1087,7 @@
         e('button', {
           type: 'button',
           onClick: onClose,
-          className: 'w-full py-2.5 rounded-xl cta-banner text-white font-black text-xs'
+          className: 'w-full py-2.5 rounded-xl cta-fire-red text-white font-black text-xs'
         }, 'إغلاق')
       )
     );
