@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PRIME CABIN DZ | برايم كابين ديزاد — طابيات 7D فاخرة</title>
+<title>primecabin dz | PRIME CABIN DZ — طابيات 7D فاخرة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -117,41 +117,33 @@
   const e = React.createElement;
   const { useState, useEffect, useRef, useMemo } = React;
 
+  const BRAND_LOWER = "primecabin dz";
   const BRAND_TITLE = "PRIME CABIN DZ";
   const BRAND_AR = "برايم كابين ديزاد";
+  const ADMIN_PASS = "primecabin2026";
+
+  const STORAGE_KEYS = {
+    orders: "primecabin_dz_orders_v1",
+    abandoned: "primecabin_dz_abandoned_v1",
+    config: "primecabin_dz_config_v1"
+  };
 
   const IMAGES = {
     full: "https://i.ibb.co/cK5BVxrP/C06588-B4-33-AE-48-B8-9-AFC-82-BFD9-C6-A404.png",
     floor: "https://i.ibb.co/DHZJDfGx/FCA732-E1-4739-4-C8-C-BE06-DE7-D35456439.png",
     trunk: "https://i.ibb.co/jv9MJCmR/BBA8-D5-CB-B00-F-48-F9-AA0-C-FE128-D434-D5-D.png",
-    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23050608'/%3E%3Ctext x='300' y='300' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%23FF2A1A' text-anchor='middle' dy='.3em'%3EPRIME CABIN DZ 7D%3C/text%3E%3C/svg%3E"
+    fallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23050608'/%3E%3Ctext x='300' y='300' font-family='Cairo,sans-serif' font-weight='bold' font-size='28' fill='%23FF2A1A' text-anchor='middle' dy='.3em'%3EPRIMECABIN DZ 7D%3C/text%3E%3C/svg%3E"
   };
 
-  const GALLERY_SLIDES = [
-    {
-      id: "full",
-      label: "الباك المتكامل",
-      tag: "أمامي + خلفي + صندوق",
-      price: 10800,
-      oldPrice: 11500,
-      img: IMAGES.full
-    },
-    {
-      id: "floor",
-      label: "طقم الأرضية",
-      tag: "أمامي + خلفي",
-      price: 7600,
-      oldPrice: 9900,
-      img: IMAGES.floor
-    },
-    {
-      id: "trunk",
-      label: "سجاد الصندوق",
-      tag: "حماية الصندوق",
-      price: 3900,
-      oldPrice: 4990,
-      img: IMAGES.trunk
-    }
+  const DEFAULT_PACKAGES = [
+    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"عرض متكامل" },
+    { id:"floor", title:"أمام + خلف", subtitle:"الطقم الكامل لداخل السيارة", price:7600, old:9900, badge:"الأكثر طلباً" },
+    { id:"trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"توفير ذكي" }
+  ];
+
+  const DEFAULT_COUPONS = [
+    { code: "PRIMECABIN10", pct: 10 },
+    { code: "PRIMECABIN5", pct: 5 }
   ];
 
   const BRANDS = [
@@ -228,12 +220,6 @@
     "57 المغير":["المغير","سيدي خليل","أم الطيور","ستيل"], "58 المنيعة":["المنيعة","حاسي الكحل","حاسي الدلاعة"]
   };
 
-  const PACKAGES = [
-    { id:"full", title:"أمام + خلف + صندوق", subtitle:"الحماية الكاملة + صندوق", price:10800, old:11500, badge:"عرض متكامل" },
-    { id:"floor", title:"أمام + خلف", subtitle:"الطقم الكامل لداخل السيارة", price:7600, old:9900, badge:"الأكثر طلباً" },
-    { id:"trunk", title:"صندوق السيارة", subtitle:"يحمي الصندوق من الأوساخ", price:3900, old:4990, badge:"توفير ذكي" }
-  ];
-
   const WHY_ITEMS = [
     { title:"حماية كاملة لأرضية السيارة", desc:"تغطي الأرضية من الحافة للحافة حتى تحت الكراسي." },
     { title:"مقاوم للماء والسوائل", desc:"الماء والطين والقهوة يبقاو فوق الدواسات وما يوصلوش للموكيت." },
@@ -253,14 +239,30 @@
 
   const FAQS = [
     { q:"شحال يدي التوصيل؟", a:"التوصيل يتم خلال 24 إلى 72 ساعة لمعظم الولايات، والدفع يكون عند الاستلام." },
-    { q:"كيفاش نخلص؟", a:"الدفع نقداً عند الاستلام بعد التأكد من الطلب مع فريق برايم كابين ديزاد." },
+    { q:"كيفاش نخلص؟", a:"الدفع نقداً عند الاستلام بعد التأكد من الطلب مع فريق برايم كابين ديزاد (primecabin dz)." },
     { q:"واش الدواسات تجي على مقاس سيارتي؟", a:"نعم، كل طقم مفصل حسب ماركة وموديل السيارة المختار بدقة عالية." },
     { q:"نقدر نبدل؟", a:"نعم، نوفر تبديل خلال 7 أيام في حال عدم ملاءمة المقاس أو وجود أي ملاحظة." },
     { q:"كيفاش ننظفها؟", a:"تنظيف سهل وسريع بقطعة قماش مبللة أو مسحة خفيفة بالماء والصابون وتبقى نظيفة." }
   ];
 
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
   const fmt = n => Number(n || 0).toLocaleString('en-US').replace(/,/g,' ');
   const priceTag = n => e('span', { className: 'num-ltr italic font-tajawal font-black' }, `${fmt(n)} د.ج`);
+  const nowLabel = () => new Date().toLocaleString('ar-DZ', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
 
   function BrandEmblem({ name }) {
     const stroke = "#F8FAFC";
@@ -364,7 +366,7 @@
 
   function TopTicker() {
     const msgs = [
-      `تخفيضات أكثر من 20% • ${BRAND_AR} لطابيات 7D`,
+      `تخفيضات أكثر من 20% • ${BRAND_LOWER} (${BRAND_AR}) لطابيات 7D`,
       "التوصيل لـ 58 ولاية • الدفع عند الاستلام",
       "ضمان 24 شهر • تبديل خلال 7 أيام"
     ];
@@ -390,7 +392,7 @@
           e('div', { className: 'w-9 h-9 rounded-xl grad-crimson flex items-center justify-center font-black text-white text-xs glow-crimson num-ltr italic' }, 'PC'),
           e('div', { className: 'leading-tight text-center' },
             e('div', { className: 'font-tajawal font-black text-white text-sm sm:text-base tracking-wide num-ltr italic' },
-              'PRIME ', e('span', { className: 'text-crimson' }, 'CABIN DZ')
+              'primecabin ', e('span', { className: 'text-crimson' }, 'dz')
             ),
             e('div', { className: 'text-[10px] text-gold font-bold italic' }, BRAND_AR)
           )
@@ -404,13 +406,15 @@
     );
   }
 
-  function HeroSection({ onStart }) {
-    const total = GALLERY_SLIDES.length;
-    const loopSlides = useMemo(() => [
-      GALLERY_SLIDES[total - 1],
-      ...GALLERY_SLIDES,
-      GALLERY_SLIDES[0]
-    ], [total]);
+  function HeroSection({ packages, onStart }) {
+    const slides = useMemo(() => [
+      { id: "full", label: "الباك المتكامل", tag: "أمامي + خلفي + صندوق", price: packages[0]?.price ?? 10800, oldPrice: packages[0]?.old ?? 11500, img: IMAGES.full },
+      { id: "floor", label: "طقم الأرضية", tag: "أمامي + خلفي", price: packages[1]?.price ?? 7600, oldPrice: packages[1]?.old ?? 9900, img: IMAGES.floor },
+      { id: "trunk", label: "سجاد الصندوق", tag: "حماية الصندوق", price: packages[2]?.price ?? 3900, oldPrice: packages[2]?.old ?? 4990, img: IMAGES.trunk }
+    ], [packages]);
+
+    const total = slides.length;
+    const loopSlides = useMemo(() => [slides[total - 1], ...slides, slides[0]], [slides, total]);
 
     const [trackIdx, setTrackIdx] = useState(1);
     const [animEnabled, setAnimEnabled] = useState(true);
@@ -424,7 +428,7 @@
     trackIdxRef.current = trackIdx;
 
     const realIdx = ((trackIdx - 1) % total + total) % total;
-    const current = GALLERY_SLIDES[realIdx];
+    const current = slides[realIdx];
 
     useEffect(() => {
       if (paused || isDragging) return;
@@ -550,7 +554,7 @@
         e('div', {
           className: 'mt-2.5 flex items-center justify-center gap-2 pointer-events-none'
         },
-          GALLERY_SLIDES.map((s, i) => e('span', {
+          slides.map((s, i) => e('span', {
             key: s.id,
             className: `h-1.5 rounded-full transition-all duration-300 ${realIdx === i ? 'w-6 bg-crimson' : 'w-2 bg-clmuted/40'}`
           }))
@@ -560,7 +564,7 @@
       e('div', { className: 'px-1 space-y-3 text-right' },
         e('div', { className: 'flex items-center justify-between gap-2' },
           e('div', { className: 'flex items-center gap-1.5 flex-wrap' },
-            GALLERY_SLIDES.map((s, idx) => e('button', {
+            slides.map((s, idx) => e('button', {
               key: s.id,
               type: 'button',
               onClick: () => jumpToRealSlide(idx),
@@ -580,7 +584,7 @@
             'حماية مثالية لسيارتك • ', e('span', { className: 'text-crimson' }, current.label)
           ),
           e('p', { className: 'text-clmuted text-xs leading-relaxed mt-1 italic' },
-            current.tag, ' مع ', BRAND_AR, ' — اسحب يميناً أو يساراً بانسيابية للتنقل المستمر بين الباقات.'
+            current.tag, ' مع ', BRAND_LOWER, ' — اسحب يميناً أو يساراً بانسيابية للتنقل المستمر بين الباقات.'
           )
         ),
 
@@ -608,7 +612,7 @@
     );
   }
 
-  function OrderConfigurator({ onSubmitOrder }) {
+  function OrderConfigurator({ packages, coupons, onSubmitOrder, onTrackAbandoned }) {
     const [brand, setBrand] = useState(null);
     const [model, setModel] = useState('');
     const [pkgId, setPkgId] = useState('full');
@@ -627,7 +631,25 @@
     const [errMsg, setErrMsg] = useState('');
 
     const selectedBrandObj = useMemo(() => BRANDS.find(b => b.name === brand) || null, [brand]);
-    const selectedPkg = useMemo(() => PACKAGES.find(p => p.id === pkgId) || PACKAGES[0], [pkgId]);
+    const selectedPkg = useMemo(() => packages.find(p => p.id === pkgId) || packages[0], [packages, pkgId]);
+    const minPrice = useMemo(() => Math.min(...packages.map(p => Number(p.price) || 0)), [packages]);
+
+    useEffect(() => {
+      if (phone.length >= 8) {
+        const timer = setTimeout(() => {
+          onTrackAbandoned({
+            phone,
+            name: name.trim(),
+            brand: brand || 'غير محدد',
+            model: model || 'غير محدد',
+            pkgTitle: selectedPkg.title,
+            wilaya: wilaya || 'غير محددة',
+            total: selectedPkg.price * qty + (wilaya && WILAYAS[wilaya] ? WILAYAS[wilaya] : 0)
+          });
+        }, 700);
+        return () => clearTimeout(timer);
+      }
+    }, [phone, name, brand, model, pkgId, wilaya, qty, selectedPkg, onTrackAbandoned]);
 
     const filteredBrands = useMemo(() => {
       const q = search.trim().toLowerCase();
@@ -640,9 +662,14 @@
 
     const handleCoupon = () => {
       const code = couponCode.trim().toUpperCase();
-      if (code === 'PRIME10') { setDiscount(10); setErrMsg('تم تطبيق تخفيض 10%'); }
-      else if (code === 'PRIME5') { setDiscount(5); setErrMsg('تم تطبيق تخفيض 5%'); }
-      else { setDiscount(0); setErrMsg('كود التخفيض غير صحيح'); }
+      const found = coupons.find(c => c.code.toUpperCase() === code);
+      if (found) {
+        setDiscount(Number(found.pct) || 0);
+        setErrMsg(`تم تطبيق تخفيض ${found.pct}%`);
+      } else {
+        setDiscount(0);
+        setErrMsg('كود التخفيض غير صحيح');
+      }
     };
 
     const prodSubtotal = selectedPkg.price * qty;
@@ -766,7 +793,7 @@
             },
               e('div', { className: 'min-w-0' },
                 e('div', { className: `font-tajawal font-black text-xs sm:text-sm truncate italic ${active ? 'text-white' : 'text-cltext'}` }, m),
-                e('div', { className: 'text-clmuted text-[10px] font-bold mt-0.5 italic num-ltr' }, 'من 3,900 د.ج')
+                e('div', { className: 'text-clmuted text-[10px] font-bold mt-0.5 italic num-ltr' }, `من ${fmt(minPrice)} د.ج`)
               ),
               active && e('span', { className: 'text-gold font-black text-xs flex-shrink-0 italic' }, '✓')
             );
@@ -780,7 +807,7 @@
           e('span', { className: 'text-white font-black text-sm italic' }, 'اختر الباقة')
         ),
         e('div', { className: 'space-y-2.5' },
-          PACKAGES.map(p => {
+          packages.map(p => {
             const active = pkgId === p.id;
             return e('button', {
               key: p.id,
@@ -978,13 +1005,328 @@
     );
   }
 
-  function InfoSections({ onScrollOrder }) {
+  function AdminPanel({
+    open, onClose, orders, abandoned, packages, coupons,
+    onUpdateOrderStatus, onDeleteOrder, onConvertAbandoned,
+    onSavePackages, onSaveCoupons
+  }) {
+    const [authed, setAuthed] = useState(false);
+    const [passInput, setPassInput] = useState('');
+    const [passErr, setPassErr] = useState('');
+    const [tab, setTab] = useState('orders');
+    const [statusFilter, setStatusFilter] = useState('الكل');
+    const [draftPkgs, setDraftPkgs] = useState(packages);
+    const [newCouponCode, setNewCouponCode] = useState('');
+    const [newCouponPct, setNewCouponPct] = useState('15');
+    const [savedNote, setSavedNote] = useState('');
+
+    useEffect(() => {
+      setDraftPkgs(packages);
+    }, [packages]);
+
+    if (!open) return null;
+
+    const handleLogin = (ev) => {
+      ev.preventDefault();
+      if (passInput.trim() === ADMIN_PASS) {
+        setAuthed(true);
+        setPassErr('');
+      } else {
+        setPassErr('كلمة السر غير صحيحة');
+      }
+    };
+
+    const totalRevenue = orders
+      .filter(o => o.status !== 'ملغى')
+      .reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+
+    const confirmedCount = orders.filter(o => o.status === 'مؤكد' || o.status === 'تم الشحن').length;
+    const confirmRate = orders.length ? Math.round((confirmedCount / orders.length) * 100) : 0;
+
+    const filteredOrders = orders.filter(o => statusFilter === 'الكل' ? true : o.status === statusFilter);
+
+    const exportOrdersCsv = () => {
+      const headers = ["رقم الطلب", "التاريخ", "الاسم", "الهاتف", "الولاية", "البلدية", "السيارة", "الباقة", "الكمية", "المجموع", "الحالة"];
+      const rows = orders.map(o => [
+        o.code, o.date, o.name, o.phone, o.wilaya, o.commune,
+        `${o.brand} ${o.model}`, o.pkgTitle, o.qty, o.total, o.status
+      ]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "primecabin-dz-orders.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const handlePkgChange = (idx, field, val) => {
+      setDraftPkgs(prev => prev.map((p, i) => i === idx ? { ...p, [field]: val } : p));
+    };
+
+    const applyPackagesSave = () => {
+      const clean = draftPkgs.map(p => ({
+        ...p,
+        price: Math.max(0, Number(p.price) || 0),
+        old: Math.max(0, Number(p.old) || 0)
+      }));
+      onSavePackages(clean);
+      setSavedNote('تم حفظ الأسعار الجديدة بنجاح');
+      setTimeout(() => setSavedNote(''), 2500);
+    };
+
+    const addCoupon = () => {
+      const code = newCouponCode.trim().toUpperCase();
+      const pct = Math.max(1, Math.min(80, Number(newCouponPct) || 0));
+      if (!code) return;
+      const next = [...coupons.filter(c => c.code.toUpperCase() !== code), { code, pct }];
+      onSaveCoupons(next);
+      setNewCouponCode('');
+      setSavedNote('تم حفظ كود التخفيض');
+      setTimeout(() => setSavedNote(''), 2500);
+    };
+
+    return e('div', { className: 'fixed inset-0 z-50 bg-black/90 backdrop-blur-sm overflow-y-auto p-3 sm:p-5 fade-in' },
+      e('div', { className: 'max-w-2xl mx-auto carbon-card border border-crimson/50 rounded-3xl p-4 sm:p-5 space-y-4 glow-crimson' },
+        e('div', { className: 'flex items-center justify-between gap-2 border-b border-clborder pb-3' },
+          e('div', null,
+            e('div', { className: 'font-tajawal font-black text-white text-base sm:text-lg italic num-ltr' },
+              'primecabin ', e('span', { className: 'text-crimson' }, 'dz'), ' • ADMIN'
+            ),
+            e('div', { className: 'text-[11px] text-clmuted italic' }, 'إدارة الطلبات، المتروكة، والأسعار')
+          ),
+          e('button', {
+            type: 'button',
+            onClick: onClose,
+            className: 'px-3 py-1.5 rounded-xl bg-clbg2 border border-clborder2 text-white text-xs font-bold italic'
+          }, 'إغلاق')
+        ),
+
+        !authed ? e('form', { onSubmit: handleLogin, className: 'space-y-3 py-4 max-w-sm mx-auto' },
+          e('div', { className: 'text-center space-y-1' },
+            e('div', { className: 'text-white font-black text-sm italic' }, 'تسجيل الدخول للوحة الإدارة'),
+            e('div', { className: 'text-clmuted text-[11px] italic' }, 'أدخل كلمة السر للوصول إلى الطلبات والإعدادات')
+          ),
+          e('input', {
+            type: 'password',
+            value: passInput,
+            onChange: ev => setPassInput(ev.target.value),
+            placeholder: 'كلمة السر',
+            className: 'w-full px-3.5 py-2.5 rounded-xl bg-clbg2 border border-clborder text-white text-sm outline-none focus:border-crimson'
+          }),
+          passErr && e('div', { className: 'text-crimson text-xs font-bold text-center italic' }, passErr),
+          e('button', {
+            type: 'submit',
+            className: 'w-full py-3 rounded-xl cta-fire-red text-white font-black text-sm italic'
+          }, 'دخول')
+        ) : e(React.Fragment, null,
+          e('div', { className: 'grid grid-cols-3 gap-2 text-center' },
+            e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-2.5' },
+              e('div', { className: 'text-[10px] text-clmuted font-bold italic' }, 'الطلبات'),
+              e('div', { className: 'text-white font-black text-base num-ltr italic mt-0.5' }, orders.length)
+            ),
+            e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-2.5' },
+              e('div', { className: 'text-[10px] text-clmuted font-bold italic' }, 'نسبة التأكيد'),
+              e('div', { className: 'text-gold font-black text-base num-ltr italic mt-0.5' }, `${confirmRate}%`)
+            ),
+            e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-2.5' },
+              e('div', { className: 'text-[10px] text-clmuted font-bold italic' }, 'المتداخيل'),
+              e('div', { className: 'text-crimson font-black text-xs sm:text-sm num-ltr italic mt-1' }, `${fmt(totalRevenue)} د.ج`)
+            )
+          ),
+
+          e('div', { className: 'flex gap-1.5 overflow-x-auto hide-scrollbar' },
+            [
+              { id: 'orders', label: `الطلبات (${orders.length})` },
+              { id: 'abandoned', label: `المتروكة (${abandoned.length})` },
+              { id: 'pricing', label: 'الأسعار والكوبونات' }
+            ].map(t => e('button', {
+              key: t.id,
+              type: 'button',
+              onClick: () => setTab(t.id),
+              className: `px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap italic transition ${
+                tab === t.id ? 'cta-fire-red text-white' : 'bg-clbg2 border border-clborder text-clmuted'
+              }`
+            }, t.label))
+          ),
+
+          savedNote && e('div', { className: 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold rounded-xl px-3 py-2 text-center italic' }, savedNote),
+
+          tab === 'orders' && e('div', { className: 'space-y-3' },
+            e('div', { className: 'flex items-center justify-between gap-2 flex-wrap' },
+              e('div', { className: 'flex gap-1 flex-wrap' },
+                ['الكل', 'جديد', 'لم يرد', 'مؤكد', 'تم الشحن', 'ملغى'].map(st => e('button', {
+                  key: st,
+                  type: 'button',
+                  onClick: () => setStatusFilter(st),
+                  className: `px-2.5 py-1 rounded-lg text-[11px] font-bold italic ${
+                    statusFilter === st ? 'grad-gold text-black' : 'bg-clbg2 border border-clborder text-clmuted'
+                  }`
+                }, st))
+              ),
+              e('button', {
+                type: 'button',
+                onClick: exportOrdersCsv,
+                className: 'px-3 py-1.5 rounded-xl bg-clbg2 border border-clborder2 text-gold text-xs font-bold italic'
+              }, 'تصدير CSV')
+            ),
+
+            filteredOrders.length === 0
+              ? e('div', { className: 'text-center text-clmuted text-xs py-6 italic' }, 'لا توجد طلبات في هذه الفئة حالياً')
+              : e('div', { className: 'space-y-2.5' },
+                filteredOrders.map(o => e('div', {
+                  key: o.id,
+                  className: 'bg-clbg2 border border-clborder rounded-2xl p-3.5 space-y-2'
+                },
+                  e('div', { className: 'flex items-center justify-between gap-2' },
+                    e('div', null,
+                      e('span', { className: 'text-gold font-black text-xs num-ltr italic' }, `#${o.code}`),
+                      e('span', { className: 'text-clmuted text-[10px] mr-2 italic' }, o.date)
+                    ),
+                    e('select', {
+                      value: o.status,
+                      onChange: ev => onUpdateOrderStatus(o.id, ev.target.value),
+                      className: 'bg-clcard border border-clborder2 text-white text-xs font-bold rounded-lg px-2 py-1 outline-none italic'
+                    },
+                      ['جديد', 'لم يرد', 'مؤكد', 'تم الشحن', 'ملغى'].map(s => e('option', { key: s, value: s }, s))
+                    )
+                  ),
+                  e('div', { className: 'text-white font-black text-sm italic' }, `${o.name} • `, e('span', { className: 'num-ltr text-gold' }, o.phone)),
+                  e('div', { className: 'text-clmuted text-xs italic' },
+                    `${o.brand} ${o.model} — ${o.pkgTitle} (${o.qty}) • ${o.wilaya} / ${o.commune} (${o.delType === 'home' ? 'منزل' : 'مكتب'})`
+                  ),
+                  e('div', { className: 'flex items-center justify-between pt-1 border-t border-clborder/60' },
+                    e('span', { className: 'text-crimson font-black text-sm' }, priceTag(o.total)),
+                    e('div', { className: 'flex items-center gap-2' },
+                      e('a', {
+                        href: `tel:${o.phone}`,
+                        className: 'px-2.5 py-1 rounded-lg bg-clcard border border-clborder2 text-white text-[11px] font-bold italic'
+                      }, 'اتصال'),
+                      e('a', {
+                        href: `https://wa.me/213${String(o.phone || '').replace(/^0/, '')}`,
+                        target: '_blank',
+                        rel: 'noreferrer',
+                        className: 'px-2.5 py-1 rounded-lg bg-[#25D366] text-black text-[11px] font-black italic'
+                      }, 'واتساب'),
+                      e('button', {
+                        type: 'button',
+                        onClick: () => onDeleteOrder(o.id),
+                        className: 'px-2 py-1 rounded-lg text-crimson text-[11px] font-bold italic'
+                      }, 'حذف')
+                    )
+                  )
+                ))
+              )
+          ),
+
+          tab === 'abandoned' && e('div', { className: 'space-y-2.5' },
+            abandoned.length === 0
+              ? e('div', { className: 'text-center text-clmuted text-xs py-6 italic' }, 'لا توجد طلبات متروكة مسجلة حالياً')
+              : abandoned.map(ab => e('div', {
+                key: ab.phone,
+                className: 'bg-clbg2 border border-clborder rounded-2xl p-3.5 flex items-center justify-between gap-2'
+              },
+                e('div', { className: 'space-y-0.5' },
+                  e('div', { className: 'text-white font-black text-xs num-ltr italic' }, ab.phone, ab.name ? ` • ${ab.name}` : ''),
+                  e('div', { className: 'text-clmuted text-[11px] italic' }, `${ab.brand} ${ab.model} • ${ab.pkgTitle}`),
+                  e('div', { className: 'text-gold text-[10px] italic' }, `${ab.wilaya} • ${ab.date}`)
+                ),
+                e('div', { className: 'flex flex-col gap-1.5' },
+                  e('button', {
+                    type: 'button',
+                    onClick: () => onConvertAbandoned(ab),
+                    className: 'px-3 py-1 rounded-lg cta-fire-red text-white text-[11px] font-black italic'
+                  }, 'تحويل لطلب'),
+                  e('a', {
+                    href: `https://wa.me/213${String(ab.phone || '').replace(/^0/, '')}`,
+                    target: '_blank',
+                    rel: 'noreferrer',
+                    className: 'px-3 py-1 rounded-lg bg-[#25D366] text-black text-[11px] font-black text-center italic'
+                  }, 'واتساب')
+                )
+              ))
+          ),
+
+          tab === 'pricing' && e('div', { className: 'space-y-4' },
+            e('div', { className: 'space-y-2.5' },
+              e('div', { className: 'text-white font-black text-xs italic' }, 'تعديل أسعار الباقات (د.ج)'),
+              draftPkgs.map((p, idx) => e('div', {
+                key: p.id,
+                className: 'bg-clbg2 border border-clborder rounded-2xl p-3 space-y-2'
+              },
+                e('div', { className: 'text-gold font-black text-xs italic' }, p.title),
+                e('div', { className: 'grid grid-cols-2 gap-2' },
+                  e('div', null,
+                    e('label', { className: 'block text-[10px] text-clmuted mb-1 italic' }, 'السعر الحالي'),
+                    e('input', {
+                      type: 'number',
+                      value: p.price,
+                      onChange: ev => handlePkgChange(idx, 'price', ev.target.value),
+                      className: 'w-full px-2.5 py-1.5 rounded-lg bg-clcard border border-clborder2 text-white text-xs font-bold num-ltr'
+                    })
+                  ),
+                  e('div', null,
+                    e('label', { className: 'block text-[10px] text-clmuted mb-1 italic' }, 'السعر قبل التخفيض'),
+                    e('input', {
+                      type: 'number',
+                      value: p.old,
+                      onChange: ev => handlePkgChange(idx, 'old', ev.target.value),
+                      className: 'w-full px-2.5 py-1.5 rounded-lg bg-clcard border border-clborder2 text-white text-xs font-bold num-ltr'
+                    })
+                  )
+                )
+              )),
+              e('button', {
+                type: 'button',
+                onClick: applyPackagesSave,
+                className: 'w-full py-2.5 rounded-xl cta-fire-red text-white font-black text-xs italic'
+              }, 'حفظ الأسعار')
+            ),
+
+            e('div', { className: 'space-y-2.5 border-t border-clborder pt-3' },
+              e('div', { className: 'text-white font-black text-xs italic' }, 'أكواد التخفيض'),
+              e('div', { className: 'flex gap-2' },
+                e('input', {
+                  type: 'text',
+                  value: newCouponCode,
+                  onChange: ev => setNewCouponCode(ev.target.value),
+                  placeholder: 'مثال: VIP20',
+                  className: 'flex-1 px-3 py-2 rounded-xl bg-clbg2 border border-clborder text-white text-xs uppercase'
+                }),
+                e('input', {
+                  type: 'number',
+                  value: newCouponPct,
+                  onChange: ev => setNewCouponPct(ev.target.value),
+                  placeholder: '%',
+                  className: 'w-20 px-2.5 py-2 rounded-xl bg-clbg2 border border-clborder text-white text-xs num-ltr'
+                }),
+                e('button', {
+                  type: 'button',
+                  onClick: addCoupon,
+                  className: 'px-3.5 py-2 rounded-xl grad-gold text-black font-black text-xs italic'
+                }, 'إضافة')
+              ),
+              e('div', { className: 'flex flex-wrap gap-1.5' },
+                coupons.map(c => e('span', {
+                  key: c.code,
+                  className: 'px-2.5 py-1 rounded-lg bg-clbg2 border border-clborder text-xs text-gold font-bold num-ltr italic'
+                }, `${c.code} (-${c.pct}%)`))
+              )
+            )
+          )
+        )
+      )
+    );
+  }
+
+  function InfoSections({ onScrollOrder, onOpenAdmin }) {
     const [openFaq, setOpenFaq] = useState(0);
 
     return e('section', { className: 'px-4 pt-4 pb-6 max-w-2xl mx-auto space-y-5' },
       e('div', { className: 'space-y-3' },
         e('div', { className: 'text-center' },
-          e('div', { className: 'text-gold text-xs font-bold italic' }, `علاش ${BRAND_AR}؟`),
+          e('div', { className: 'text-gold text-xs font-bold italic' }, `علاش ${BRAND_LOWER}؟`),
           e('h2', { className: 'font-tajawal font-black text-white text-xl italic' },
             'كل ما تحتاجو ', e('span', { className: 'text-crimson' }, 'سيارتك')
           )
@@ -1039,11 +1381,11 @@
 
       e('div', { className: 'carbon-card border border-clborder rounded-2xl p-4 space-y-3 text-center' },
         e('div', { className: 'inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-clbg2 border border-crimson/50 glow-crimson' },
-          e('span', { className: 'font-tajawal font-black text-white text-sm num-ltr italic' }, 'PRIME ', e('span', { className: 'text-crimson' }, 'CABIN DZ')),
+          e('span', { className: 'font-tajawal font-black text-white text-sm num-ltr italic' }, 'primecabin ', e('span', { className: 'text-crimson' }, 'dz')),
           e('span', { className: 'text-gold font-black text-xs num-ltr italic' }, '7D')
         ),
         e('div', { className: 'space-y-1 text-xs text-clmuted italic' },
-          e('div', { className: 'text-white font-bold' }, 'خدمة الزبائن • ', BRAND_AR),
+          e('div', { className: 'text-white font-bold' }, 'خدمة الزبائن • ', BRAND_LOWER, ' (', BRAND_AR, ')'),
           e('div', { className: 'num-ltr text-gold font-bold' }, '0563 73 30 80'),
           e('div', { className: 'num-ltr' }, '6/7 • 09:00 – 18:00')
         ),
@@ -1052,8 +1394,13 @@
           onClick: onScrollOrder,
           className: 'w-full py-3.5 rounded-xl cta-fire-red text-white font-black text-sm italic'
         }, 'اطلب الآن'),
-        e('div', { className: 'pt-2 border-t border-clborder text-[11px] text-clmuted italic' },
-          '© ', e('span', { className: 'num-ltr' }, '2026'), ' ', BRAND_TITLE, '. جميع الحقوق محفوظة'
+        e('div', { className: 'pt-2 border-t border-clborder flex items-center justify-between text-[11px] text-clmuted italic' },
+          e('span', null, '© ', e('span', { className: 'num-ltr' }, '2026'), ' ', BRAND_LOWER, ' • ', BRAND_TITLE),
+          e('button', {
+            type: 'button',
+            onClick: onOpenAdmin,
+            className: 'text-gold font-bold underline'
+          }, 'إدارة الموقع')
         )
       )
     );
@@ -1061,19 +1408,18 @@
 
   function SuccessModal({ order, onClose }) {
     if (!order) return null;
-    const code = 'PC' + Math.floor(10000 + Math.random() * 90000);
     const waMsg = encodeURIComponent(
-      `طلب جديد ${BRAND_TITLE} #${code}\nالاسم: ${order.name}\nالهاتف: +213${order.phone}\nالسيارة: ${order.brand} - ${order.model}\nالباقة: ${order.pkgTitle} (x${order.qty})\nالولاية: ${order.wilaya} - ${order.commune}\nالتوصيل: ${order.delType === 'home' ? 'للمنزل' : 'للمكتب'}\nالمجموع: ${fmt(order.total)} د.ج`
+      `طلب جديد ${BRAND_LOWER} #${order.code}\nالاسم: ${order.name}\nالهاتف: +213${order.phone}\nالسيارة: ${order.brand} - ${order.model}\nالباقة: ${order.pkgTitle} (x${order.qty})\nالولاية: ${order.wilaya} - ${order.commune}\nالتوصيل: ${order.delType === 'home' ? 'للمنزل' : 'للمكتب'}\nالمجموع: ${fmt(order.total)} د.ج`
     );
 
     return e('div', { className: 'fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 fade-in' },
       e('div', { className: 'carbon-card border border-crimson/60 rounded-3xl p-5 max-w-sm w-full text-center space-y-3 glow-crimson' },
         e('div', { className: 'w-16 h-16 rounded-full grad-crimson mx-auto flex items-center justify-center text-white font-black text-2xl glow-crimson' }, '✓'),
         e('h3', { className: 'font-tajawal font-black text-white text-xl italic' }, 'تم تسجيل طلبك بنجاح!'),
-        e('p', { className: 'text-clmuted text-xs leading-relaxed italic' }, `سيتصل بك فريق ${BRAND_AR} قريباً لتأكيد الطلب والتوصيل.`),
+        e('p', { className: 'text-clmuted text-xs leading-relaxed italic' }, `سيتصل بك فريق ${BRAND_LOWER} قريباً لتأكيد الطلب والتوصيل.`),
         e('div', { className: 'bg-clbg2 border border-clborder rounded-2xl p-3 space-y-1 text-xs' },
           e('div', { className: 'text-clmuted italic' }, 'رقم الطلب'),
-          e('div', { className: 'text-gold font-black text-base num-ltr italic' }, `#${code}`),
+          e('div', { className: 'text-gold font-black text-base num-ltr italic' }, `#${order.code}`),
           e('div', { className: 'text-clmuted pt-1 italic' }, 'المجموع الكلي'),
           e('div', { className: 'text-gold font-black text-lg' }, priceTag(order.total))
         ),
@@ -1093,24 +1439,97 @@
   }
 
   function App() {
+    const savedCfg = loadJson(STORAGE_KEYS.config, null);
+    const [packages, setPackages] = useState(savedCfg?.packages || DEFAULT_PACKAGES);
+    const [coupons, setCoupons] = useState(savedCfg?.coupons || DEFAULT_COUPONS);
+    const [orders, setOrders] = useState(() => loadJson(STORAGE_KEYS.orders, []));
+    const [abandoned, setAbandoned] = useState(() => loadJson(STORAGE_KEYS.abandoned, []));
     const [submittedOrder, setSubmittedOrder] = useState(null);
+    const [adminOpen, setAdminOpen] = useState(false);
+
+    useEffect(() => { saveJson(STORAGE_KEYS.orders, orders); }, [orders]);
+    useEffect(() => { saveJson(STORAGE_KEYS.abandoned, abandoned); }, [abandoned]);
+    useEffect(() => { saveJson(STORAGE_KEYS.config, { packages, coupons }); }, [packages, coupons]);
+
     const scrollToOrder = () => {
       const el = document.getElementById('order-section');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
+    const handleSubmitOrder = (rawOrder) => {
+      const record = {
+        ...rawOrder,
+        id: String(Date.now()) + Math.floor(Math.random() * 100),
+        code: 'PR' + Math.floor(10000 + Math.random() * 90000),
+        date: nowLabel(),
+        status: 'جديد'
+      };
+      setOrders(prev => [record, ...prev]);
+      setAbandoned(prev => prev.filter(item => item.phone !== rawOrder.phone));
+      setSubmittedOrder(record);
+    };
+
+    const handleTrackAbandoned = (entry) => {
+      setAbandoned(prev => {
+        const filtered = prev.filter(item => item.phone !== entry.phone);
+        return [{ ...entry, date: nowLabel() }, ...filtered].slice(0, 50);
+      });
+    };
+
+    const handleConvertAbandoned = (ab) => {
+      const converted = {
+        id: String(Date.now()),
+        code: 'PR' + Math.floor(10000 + Math.random() * 90000),
+        date: nowLabel(),
+        status: 'جديد',
+        name: ab.name || 'زبون متروك',
+        phone: ab.phone,
+        brand: ab.brand || 'غير محدد',
+        model: ab.model || 'غير محدد',
+        pkgTitle: ab.pkgTitle || packages[0].title,
+        qty: 1,
+        wilaya: ab.wilaya || '16 الجزائر',
+        commune: 'غير محددة',
+        delType: 'home',
+        total: ab.total || packages[0].price
+      };
+      setOrders(prev => [converted, ...prev]);
+      setAbandoned(prev => prev.filter(item => item.phone !== ab.phone));
+    };
+
     return e('div', { className: 'min-h-screen bg-clbg text-cltext pb-8' },
       e(Header, { onScrollOrder: scrollToOrder }),
-      e(HeroSection, { onStart: scrollToOrder }),
-      e(OrderConfigurator, { onSubmitOrder: setSubmittedOrder }),
-      e(InfoSections, { onScrollOrder: scrollToOrder }),
+      e(HeroSection, { packages, onStart: scrollToOrder }),
+      e(OrderConfigurator, {
+        packages,
+        coupons,
+        onSubmitOrder: handleSubmitOrder,
+        onTrackAbandoned: handleTrackAbandoned
+      }),
+      e(InfoSections, {
+        onScrollOrder: scrollToOrder,
+        onOpenAdmin: () => setAdminOpen(true)
+      }),
       e('a', {
         href: 'https://wa.me/213000000000',
         target: '_blank',
         rel: 'noreferrer',
         className: 'fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-[#25D366] text-black font-black text-xs flex items-center justify-center shadow-lg italic'
       }, 'WA'),
-      e(SuccessModal, { order: submittedOrder, onClose: () => setSubmittedOrder(null) })
+      e(SuccessModal, { order: submittedOrder, onClose: () => setSubmittedOrder(null) }),
+      e(AdminPanel, {
+        open: adminOpen,
+        onClose: () => setAdminOpen(false),
+        orders,
+        abandoned,
+        packages,
+        coupons,
+        onUpdateOrderStatus: (id, status) => setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o)),
+        onDeleteOrder: (id) => setOrders(prev => prev.filter(o => o.id !== id)),
+        onConvertAbandoned: handleConvertAbandoned,
+        onSavePackages: setPackages,
+        onSaveCoupons: setCoupons
+      })
     );
   }
 
