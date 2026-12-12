@@ -89,7 +89,7 @@
 <script>
 (function() {
   const e = React.createElement;
-  const { useState, useEffect, useMemo } = React;
+  const { useState, useEffect, useRef, useMemo } = React;
 
   const IMAGES = {
     floor: "https://i.ibb.co/W4V8wSnN/IMG-1697.jpg",
@@ -380,6 +380,9 @@
   function HeroSection({ onStart }) {
     const [slideIdx, setSlideIdx] = useState(0);
     const [paused, setPaused] = useState(false);
+    const [dragOffset, setDragOffset] = useState(0);
+    const startXRef = useRef(null);
+    const isDraggingRef = useRef(false);
     const total = GALLERY_SLIDES.length;
     const current = GALLERY_SLIDES[slideIdx];
 
@@ -387,46 +390,98 @@
       if (paused) return;
       const timer = setInterval(() => {
         setSlideIdx(prev => (prev + 1) % total);
-      }, 3400);
+      }, 3600);
       return () => clearInterval(timer);
     }, [paused, total]);
 
-    const prevSlide = () => setSlideIdx(i => (i - 1 + total) % total);
-    const nextSlide = () => setSlideIdx(i => (i + 1) % total);
+    const goNext = () => setSlideIdx(i => (i + 1) % total);
+    const goPrev = () => setSlideIdx(i => (i - 1 + total) % total);
+
+    const handleGestureStart = (clientX) => {
+      startXRef.current = clientX;
+      isDraggingRef.current = true;
+      setPaused(true);
+    };
+
+    const handleGestureMove = (clientX) => {
+      if (!isDraggingRef.current || startXRef.current === null) return;
+      const delta = clientX - startXRef.current;
+      const clamped = Math.max(-90, Math.min(90, delta));
+      setDragOffset(clamped);
+    };
+
+    const handleGestureEnd = (clientX) => {
+      if (!isDraggingRef.current || startXRef.current === null) return;
+      const endX = typeof clientX === 'number' ? clientX : startXRef.current + dragOffset;
+      const diff = endX - startXRef.current;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) goNext();
+        else goPrev();
+      }
+      startXRef.current = null;
+      isDraggingRef.current = false;
+      setDragOffset(0);
+      setPaused(false);
+    };
 
     return e('section', { className: 'px-4 pt-4 pb-2 max-w-2xl mx-auto space-y-3' },
-      e('div', {
-        className: 'bg-clcard border border-clborder rounded-2xl overflow-hidden',
-        onTouchStart: () => setPaused(true),
-        onTouchEnd: () => setPaused(false),
-        onMouseEnter: () => setPaused(true),
-        onMouseLeave: () => setPaused(false)
-      },
-        e('div', { className: 'relative bg-clbg2 aspect-[4/3] w-full overflow-hidden' },
+      e('div', { className: 'bg-clcard border border-clborder rounded-2xl overflow-hidden' },
+        e('div', {
+          className: 'relative bg-clbg2 aspect-[4/3] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing',
+          onTouchStart: ev => {
+            if (ev.touches && ev.touches[0]) handleGestureStart(ev.touches[0].clientX);
+          },
+          onTouchMove: ev => {
+            if (ev.touches && ev.touches[0]) handleGestureMove(ev.touches[0].clientX);
+          },
+          onTouchEnd: ev => {
+            const touch = ev.changedTouches && ev.changedTouches[0];
+            handleGestureEnd(touch ? touch.clientX : undefined);
+          },
+          onPointerDown: ev => {
+            if (ev.pointerType === 'mouse' && ev.button === 0) {
+              handleGestureStart(ev.clientX);
+            }
+          },
+          onPointerMove: ev => {
+            if (ev.pointerType === 'mouse' && isDraggingRef.current) {
+              handleGestureMove(ev.clientX);
+            }
+          },
+          onPointerUp: ev => {
+            if (ev.pointerType === 'mouse' && isDraggingRef.current) {
+              handleGestureEnd(ev.clientX);
+            }
+          },
+          onPointerCancel: () => {
+            if (isDraggingRef.current) handleGestureEnd(undefined);
+          }
+        },
           e('img', {
             src: current.img,
             alt: current.label,
-            className: 'w-full h-full object-cover transition-opacity duration-300',
+            draggable: false,
+            style: {
+              transform: `translateX(${dragOffset}px)`,
+              transition: isDraggingRef.current ? 'none' : 'transform 0.25s ease'
+            },
+            className: 'w-full h-full object-cover pointer-events-none',
             onError: ev => { if (ev.target.src !== IMAGES.fallback) ev.target.src = IMAGES.fallback; }
           }),
           e('div', {
-            className: 'absolute top-3 left-3 bg-clcard/95 border border-clborder2 text-white text-[11px] font-black px-2.5 py-1 rounded-full num-ltr'
+            className: 'absolute top-3 left-3 bg-clcard/95 border border-clborder2 text-white text-[11px] font-black px-2.5 py-1 rounded-full num-ltr pointer-events-none'
           }, `${slideIdx + 1} / ${total}`),
           e('div', {
-            className: 'absolute top-3 right-3 grad-gold text-black text-[10px] font-black px-3 py-1 rounded-full shadow'
+            className: 'absolute top-3 right-3 grad-gold text-black text-[10px] font-black px-3 py-1 rounded-full shadow pointer-events-none'
           }, 'ضمان 24 شهر'),
-          e('button', {
-            type: 'button',
-            onClick: prevSlide,
-            'aria-label': 'الصورة السابقة',
-            className: 'absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-clcard/90 border border-clborder2 text-white font-black text-base flex items-center justify-center'
-          }, '›'),
-          e('button', {
-            type: 'button',
-            onClick: nextSlide,
-            'aria-label': 'الصورة التالية',
-            className: 'absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-clcard/90 border border-clborder2 text-white font-black text-base flex items-center justify-center'
-          }, '‹')
+          e('div', {
+            className: 'absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-clbg/80 border border-clborder px-3 py-1.5 rounded-full pointer-events-none'
+          },
+            GALLERY_SLIDES.map((s, i) => e('span', {
+              key: s.id,
+              className: `h-1.5 rounded-full transition-all ${slideIdx === i ? 'w-6 bg-neon' : 'w-2 bg-clmuted/60'}`
+            }))
+          )
         ),
 
         e('div', { className: 'p-4 space-y-3 text-right' },
@@ -452,7 +507,7 @@
               'حماية مثالية لسيارتك • ', e('span', { className: 'text-neon' }, current.label)
             ),
             e('p', { className: 'text-clmuted text-xs leading-relaxed mt-1' },
-              current.tag, ' — طابيات 7D مفصلة على مقاس سيارتك بالضبط ضد الماء والأوساخ.'
+              current.tag, ' — اسحب الصورة يميناً أو يساراً للتبديل بين الباقات.'
             )
           ),
 
